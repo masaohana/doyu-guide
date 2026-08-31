@@ -31,7 +31,8 @@ test("renders the Doyukai introduction page", async () => {
   const html = await response.text();
   assert.match(html, /<html lang="ja">/);
   assert.match(html, /DOYU!｜3分でわかる中小企業家同友会/);
-  assert.match(html, /masaohana\.github\.io\/doyu-guide\/favicon\.png/);
+  assert.match(html, /rel="shortcut icon" href="https:\/\/doyu\.ohanahome\.jp\/favicon\.png\?v=8d3ca59f"/);
+  assert.match(html, /rel="icon" href="https:\/\/doyu\.ohanahome\.jp\/favicon\.png\?v=8d3ca59f"/);
   assert.match(html, /経営者が、/);
   assert.match(html, /ひとりで悩まない/);
   assert.match(html, /hero-title-line hero-title-emphasis/);
@@ -165,7 +166,7 @@ test("includes a site-specific social preview image", async () => {
   assert.match(html, /property="og:image"/);
   assert.match(
     html,
-    /https:\/\/masaohana\.github\.io\/doyu-guide\/og\.png/,
+    /https:\/\/doyu\.ohanahome\.jp\/og\.png/,
   );
   assert.match(html, /summary_large_image/);
 });

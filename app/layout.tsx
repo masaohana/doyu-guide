@@ -3,7 +3,7 @@ import "./globals.css";
 
 const publicSiteUrl = "https://doyu.ohanahome.jp";
 const socialImageUrl = `${publicSiteUrl}/og.png`;
-const faviconUrl = `${publicSiteUrl}/favicon.png`;
+const faviconUrl = "/favicon.png?v=8d3ca59f";
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl),
