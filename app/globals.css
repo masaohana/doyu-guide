@@ -6,6 +6,8 @@
   --blue-dark: #1844c8;
   --yellow: #ffd84d;
   --coral: #ff6a5b;
+  --coral-text: #c94237;
+  --on-coral: #15243a;
   --green: #4ac79b;
   --purple: #7358e6;
   --cream: #fffaf0;
@@ -95,7 +97,7 @@ summary {
 }
 
 .logo span {
-  color: var(--coral);
+  color: var(--coral-text);
 }
 
 .desktop-nav {
@@ -216,7 +218,7 @@ summary {
 }
 
 .eyebrow span {
-  color: var(--coral);
+  color: var(--coral-text);
   font-size: 0.7rem;
 }
 
@@ -353,7 +355,7 @@ summary {
   border-radius: 50%;
   background: var(--coral);
   box-shadow: 8px 8px 0 var(--ink);
-  color: var(--white);
+  color: var(--on-coral);
   flex-direction: column;
   transform: rotate(-6deg);
 }
@@ -559,7 +561,7 @@ summary {
   border: 2px solid var(--ink);
   border-radius: 50%;
   background: var(--coral);
-  color: var(--white);
+  color: var(--on-coral);
   font-family: Georgia, serif;
   font-size: 1.5rem;
   font-style: italic;
@@ -720,7 +722,7 @@ summary {
 }
 
 .connection-words b {
-  color: var(--coral);
+  color: var(--coral-text);
   font-size: 1.5rem;
 }
 
@@ -1007,7 +1009,7 @@ summary {
   right: -2px;
   bottom: 32px;
   background: var(--coral);
-  color: var(--white);
+  color: var(--on-coral);
   content: "社";
 }
 
@@ -1112,7 +1114,7 @@ summary {
 }
 
 .answer span {
-  color: var(--coral);
+  color: var(--coral-text);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 0.78rem;
   font-weight: 950;
@@ -1162,7 +1164,7 @@ summary {
   border-radius: 50%;
   background: var(--coral);
   box-shadow: 5px 5px 0 var(--ink);
-  color: var(--white);
+  color: var(--on-coral);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1.15rem;
   font-weight: 950;
@@ -1745,7 +1747,7 @@ footer {
 }
 
 :focus-visible {
-  outline: 3px solid var(--coral);
+  outline: 3px solid var(--coral-text);
   outline-offset: 4px;
 }
 
@@ -1894,7 +1896,7 @@ footer {
 
 .deep-dive-topics span:nth-child(3) {
   background: var(--coral);
-  color: var(--white);
+  color: var(--on-coral);
   transform: translateX(-16px);
 }
 
@@ -2043,7 +2045,7 @@ footer {
   border-radius: 50%;
   background: var(--coral);
   box-shadow: 4px 4px 0 var(--ink);
-  color: var(--white);
+  color: var(--on-coral);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 0.86rem;
   font-weight: 950;
@@ -2211,7 +2213,7 @@ footer {
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--coral);
-  color: var(--white);
+  color: var(--on-coral);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 0.72rem;
 }
@@ -2398,7 +2400,7 @@ footer {
   border-radius: 24px;
   background: var(--coral);
   box-shadow: 10px 10px 0 var(--ink);
-  color: var(--white);
+  color: var(--on-coral);
   margin: 100px 0 0;
   padding: 70px;
 }
@@ -2433,7 +2435,7 @@ footer {
 .learning-quote strong {
   position: relative;
   z-index: 2;
-  color: var(--yellow);
+  color: var(--on-coral);
   font-size: 1rem;
   line-height: 1.8;
 }
@@ -2469,6 +2471,7 @@ footer {
 
 .management-triad article:nth-of-type(2) {
   background: var(--coral);
+  color: var(--on-coral);
 }
 
 .management-triad article:nth-of-type(3) {

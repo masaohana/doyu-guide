@@ -1,6 +1,20 @@
 import assert from "node:assert/strict";
-import { access } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
+
+test("keeps coral accents vivid while using readable text colors", async () => {
+  const css = await readFile(
+    new URL("../app/globals.css", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(css, /--coral: #ff6a5b;/);
+  assert.match(css, /--coral-text: #c94237;/);
+  assert.match(css, /--on-coral: #15243a;/);
+  assert.match(css, /\.logo span \{[\s\S]*?color: var\(--coral-text\);/);
+  assert.match(css, /\.learning-quote \{[\s\S]*?color: var\(--on-coral\);/);
+  assert.match(css, /\.management-triad article:nth-of-type\(2\) \{[\s\S]*?color: var\(--on-coral\);/);
+});
 
 async function render(path = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
