@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "深掘りガイド｜DOYU!",
   description:
     "同友会理念の3層、同友会運動、例会の学び、人を生かす経営、組織と歴史を詳しく紹介します。",
+  alternates: { canonical: "/guide" },
 };
 
 const characterPoints = [

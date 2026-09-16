@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { SITE_ORIGIN } from "./siteData";
 
-const publicSiteUrl = "https://doyu.ohanahome.jp";
+const publicSiteUrl = SITE_ORIGIN;
 const socialImageUrl = `${publicSiteUrl}/og.png`;
 const faviconUrl = `${publicSiteUrl}/favicon.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl),
+  alternates: { canonical: "/" },
   title: "DOYU!｜3分でわかる中小企業家同友会",
   description:
     "同友会ってどんな会？3つの目的、自主・民主・連帯、例会での学びを、初めての方にもわかりやすく紹介します。",
