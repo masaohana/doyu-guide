@@ -197,4 +197,14 @@ test("renders the Chiba first-timer page", async () => {
   assert.match(html, /href="#first"/);
   assert.match(html, /例会の流れ/);
   assert.match(html, /https:\/\/www\.doyu\.jp\/eventlists/);
+  assert.match(html, /<video[^>]*muted/);
+  assert.match(html, /sample-hero\.jpg/);
+});
+
+test("Chiba hero loop sample files exist and stay light", async () => {
+  const { stat } = await import("node:fs/promises");
+  for (const f of ["sample-hero.webm", "sample-hero.mp4", "sample-hero.jpg"]) {
+    const s = await stat(new URL(`../public/chiba/${f}`, import.meta.url));
+    assert.ok(s.size < 1_500_000, `${f} is ${s.size} bytes`);
+  }
 });

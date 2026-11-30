@@ -85,7 +85,16 @@ function VoicePhoto({ v }: { v: Voice }) {
 
 // TOPの短い映像：音なし・6〜8秒のループ。軽くした webm/mp4 と最初のコマ（poster）を public/chiba/ に置き、
 // ここにパスを入れるだけで出る。空のあいだは「映像待ち」の枠。動きを減らす設定では止めた1枚だけ見せる。
-const HERO_LOOP = { webm: "", mp4: "", poster: "" };
+// 今は人の写らない見本映像（やわらかい光）。許可済みの例会映像ができたら差し替えて sample を false に。
+const HERO_LOOP = {
+  webm: "/chiba/sample-hero.webm",
+  mp4: "/chiba/sample-hero.mp4",
+  poster: "/chiba/sample-hero.jpg",
+  sample: true,
+};
+
+// 見本を含むあいだは true。公式の文言・映像に差し替え終わったら false にして公開する。
+const DRAFT_NOTICE = true;
 
 function HeroLoop({ still }: { still: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -121,6 +130,7 @@ function HeroLoop({ still }: { still: boolean }) {
         {HERO_LOOP.webm && <source src={HERO_LOOP.webm} type="video/webm" />}
         {HERO_LOOP.mp4 && <source src={HERO_LOOP.mp4} type="video/mp4" />}
       </video>
+      {HERO_LOOP.sample && <span className="tag">見本映像</span>}
       {!still && (
         <button type="button" className="loopBtn" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>
           {paused ? "▶ 動かす" : "❚❚ 止める"}
@@ -284,6 +294,12 @@ export default function ChibaPage() {
     <div className="chiba" id="top">
       {/* React 19 は rel=stylesheet + precedence を head に移す */}
       <link rel="stylesheet" href={FONT_HREF} precedence="default" />
+
+      {DRAFT_NOTICE && (
+        <p className="draftBar" role="note">
+          下書き：行事・よくある質問・映像・会員の声は見本です
+        </p>
+      )}
 
       <header className="head">
         <a className="mark" href="#top">
