@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent, type PointerEvent } from "react";
 import {
   AREAS,
   BRANCHES,
@@ -19,33 +19,72 @@ import { Arrow, useReducedMotion } from "./parts";
 
 const sortNew = (list: Post[]) => [...list].sort((a, b) => b.date.localeCompare(a.date));
 
-/* 写真・動画1つ。tile は一覧用（動画は見えているあいだだけ音なしで動く）、full は大きく見る用 */
-export function MediaView({ m, mode }: { m: Media; mode: "tile" | "full" }) {
+/* 大きく見る画面が開いているか（開いているあいだは背後の一覧の動画を止める） */
+let viewerOpen = false;
+const viewerSubs = new Set<() => void>();
+function setViewerOpen(v: boolean) {
+  viewerOpen = v;
+  viewerSubs.forEach((f) => f());
+}
+const subscribeViewer = (f: () => void) => {
+  viewerSubs.add(f);
+  return () => viewerSubs.delete(f);
+};
+
+/* 写真・動画1つ。
+   tile  = 一覧用。見えていて、拡大表示が開いていないときだけ音なしで動く
+   strip = 詳細ページ用。画面に大きく見えている1本だけ動く
+   full  = 大きく見る画面用
+   どれも、タブが隠れたら止まり、動きを減らす設定と、手で止めた操作を尊重する */
+export function MediaView({ m, mode }: { m: Media; mode: "tile" | "strip" | "full" }) {
   const still = useReducedMotion();
+  const behind = useSyncExternalStore(subscribeViewer, () => viewerOpen, () => false) && mode !== "full";
   const ref = useRef<HTMLVideoElement>(null);
+  const userPaused = useRef(false);
+  const ours = useRef(false);
 
   useEffect(() => {
     const v = ref.current;
     if (!v || m.type !== "video") return;
-    if (still) {
+    let seen = mode === "full";
+    const stop = () => {
+      if (v.paused) return;
+      ours.current = true;
       v.pause();
-      return;
-    }
-    if (mode === "full") {
-      v.play().catch(() => {});
-      return () => v.pause();
-    }
-    if (!("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) v.play().catch(() => {});
-        else v.pause();
-      },
-      { threshold: 0.5 },
-    );
-    io.observe(v);
-    return () => io.disconnect();
-  }, [still, mode, m.type]);
+    };
+    const sync = () => {
+      if (still || behind || document.hidden || !seen || userPaused.current) stop();
+      else v.play().catch(() => {});
+    };
+    const onPause = () => {
+      if (ours.current) ours.current = false;
+      else if (mode !== "tile" && !document.hidden) userPaused.current = true;
+    };
+    const onPlay = () => {
+      userPaused.current = false;
+    };
+    v.addEventListener("pause", onPause);
+    v.addEventListener("play", onPlay);
+    document.addEventListener("visibilitychange", sync);
+    let io: IntersectionObserver | undefined;
+    if (mode !== "full" && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        ([e]) => {
+          seen = e.isIntersecting;
+          sync();
+        },
+        { threshold: mode === "strip" ? 0.7 : 0.5 },
+      );
+      io.observe(v);
+    } else sync();
+    return () => {
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      v.removeEventListener("pause", onPause);
+      v.removeEventListener("play", onPlay);
+      stop();
+    };
+  }, [still, behind, mode, m.type]);
 
   if (m.type === "video") {
     return (
@@ -59,7 +98,7 @@ export function MediaView({ m, mode }: { m: Media; mode: "tile" | "full" }) {
         loop
         playsInline
         preload="none"
-        controls={mode === "full"}
+        controls={mode !== "tile"}
         aria-label={m.alt}
         tabIndex={mode === "tile" ? -1 : undefined}
       />
@@ -82,12 +121,12 @@ export function PostMeta({ p }: { p: Post }) {
 const hasVideo = (p: Post) => p.media.some((m) => m.type === "video");
 
 /* 一覧のタイル。JSがなければ詳細ページへ、あれば大きく見る画面を開く */
-function Tile({ p, onOpen }: { p: Post; onOpen: () => void }) {
+function Tile({ p, onOpen }: { p: Post; onOpen: (from: HTMLElement) => void }) {
   const first = p.media[0];
   const click = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    onOpen();
+    onOpen(e.currentTarget);
   };
   return (
     <li
@@ -130,14 +169,19 @@ function Viewer({ items, at, onMove, onClose }: { items: Item[]; at: number; onM
   useEffect(() => {
     const dlg = ref.current;
     if (dlg && !dlg.open) dlg.showModal();
+    setViewerOpen(true);
     const prevOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     return () => {
       document.documentElement.style.overflow = prevOverflow;
+      setViewerOpen(false);
     };
   }, []);
 
+  /* 動画の操作バー（下の帯）に触れたときはスワイプにしない。シークや音量の操作で別の投稿に飛ばないように */
   const down = (e: PointerEvent) => {
+    const t = e.target as HTMLElement;
+    if (t instanceof HTMLVideoElement && e.clientY > t.getBoundingClientRect().bottom - 64) return;
     startX.current = e.clientX;
   };
   const up = (e: PointerEvent) => {
@@ -157,6 +201,7 @@ function Viewer({ items, at, onMove, onClose }: { items: Item[]; at: number; onM
         if (e.target === e.currentTarget) ref.current?.close();
       }}
       onKeyDown={(e) => {
+        if ((e.target as HTMLElement).closest("video, input, select, textarea")) return;
         if (e.key === "ArrowRight") go(1);
         if (e.key === "ArrowLeft") go(-1);
       }}
@@ -205,20 +250,20 @@ export function Gallery({ posts }: { posts: Post[] }) {
   const [at, setAt] = useState<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
 
-  const open = (p: Post) => {
-    opener.current = document.activeElement as HTMLElement | null;
+  const open = (p: Post, from: HTMLElement) => {
+    opener.current = from;
     setAt(items.findIndex((x) => x.p.id === p.id));
   };
   const close = () => {
     setAt(null);
-    opener.current?.focus();
+    opener.current?.focus({ preventScroll: true });
   };
 
   return (
     <>
       <ul className="gallery">
         {posts.map((p) => (
-          <Tile key={p.id} p={p} onOpen={() => open(p)} />
+          <Tile key={p.id} p={p} onOpen={(from) => open(p, from)} />
         ))}
       </ul>
       {at !== null && items[at] && <Viewer items={items} at={at} onMove={setAt} onClose={close} />}
@@ -237,7 +282,7 @@ export function MediaStrip({ p }: { p: Post }) {
     <div className="strip" role="group" aria-label={`写真と動画 ${p.media.length}点`}>
       {p.media.map((m, j) => (
         <figure key={j} style={{ aspectRatio: `${m.w} / ${m.h}` }}>
-          <MediaView m={m} mode="full" />
+          <MediaView m={m} mode="strip" />
         </figure>
       ))}
     </div>

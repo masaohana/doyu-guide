@@ -244,6 +244,30 @@ test("Chiba accessibility fixes from the independent review", async () => {
   assert.ok(!/<video[^>]*autoplay/i.test(top), "no autoplay attribute in the first render");
 });
 
+test("Chiba video playback follows the second independent review", async () => {
+  // 詳細ページの動画は操作バーつき、自動再生の属性なし（見えている1本だけをスクリプトで動かす）
+  const html = await (await render("/chiba/posts/p10")).text();
+  const vids = html.match(/<video[^>]*>/g) ?? [];
+  assert.ok(vids.length > 0, "p10 has a video");
+  for (const v of vids) {
+    assert.ok(!/autoplay/i.test(v), "no autoplay attribute");
+    assert.match(v, /controls=""/);
+    assert.match(v, /preload="none"/);
+  }
+  const src = await readFile(new URL("../app/chiba/posts.tsx", import.meta.url), "utf8");
+  // ① 詳細の横めくりは strip（見えている1本だけ）、拡大中は背後を止め、タブが隠れたら止める
+  assert.match(src, /mode="strip"/);
+  assert.match(src, /setViewerOpen\(true\)/);
+  assert.match(src, /visibilitychange/);
+  assert.match(src, /userPaused/);
+  // ② 動画の上の矢印キーと、操作バーでの指の動きは、投稿の送りにしない
+  assert.match(src, /closest\("video, input, select, textarea"\)/);
+  assert.match(src, /getBoundingClientRect\(\)\.bottom - 64/);
+  // ③ 閉じたら、開いたタイルそのものへ戻る（スクロール位置は動かさない）
+  assert.match(src, /onOpen\(e\.currentTarget\)/);
+  assert.match(src, /focus\(\{ preventScroll: true \}\)/);
+});
+
 test("Chiba post media stay light and every sample post has media", async () => {
   const { stat, readdir } = await import("node:fs/promises");
   const dir = new URL("../public/chiba/media/", import.meta.url);
