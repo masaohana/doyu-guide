@@ -159,3 +159,7 @@
 .chiba .words p{transform:translateX(0)}
 .chiba .seat .hit,.chiba .seat.you .hit,.chiba .seat:hover .hit{fill:transparent;stroke:none}
 .chiba .foot a{color:inherit}
+
+.chiba .ph.video{aspect-ratio:9/16;max-height:520px;width:100%;padding:0;border:0;overflow:hidden;background:#000;cursor:pointer;font:inherit;color:inherit}
+.chiba .ph.video img,.chiba .ph.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.chiba .ph.video:focus-visible{outline:3px solid var(--acc);outline-offset:3px}

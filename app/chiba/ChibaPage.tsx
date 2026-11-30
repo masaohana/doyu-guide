@@ -55,11 +55,57 @@ const EVENTS = [
 ];
 
 // 枠：掲載許可を確かめた写真・動画と本人の言葉だけを入れる
-const VOICES = [
+// 動画は YouTube（限定公開でも可）に上げ、その動画IDを youtubeId に入れるだけで再生枠になる。
+// 空のあいだは「動画か写真待ち」の枠を出す。
+type Voice = { label: string; text: string; youtubeId?: string; who?: string };
+const VOICES: Voice[] = [
   { label: "First day", text: "「初めて例会に行った日の気持ち」を、本人の言葉で一言。" },
   { label: "Took home", text: "例会で持ち帰って、自分の会社でやってみたこと。" },
   { label: "To you", text: "これから見学に来る人への一言。" },
 ];
+
+const YT_ID = /^[A-Za-z0-9_-]{11}$/;
+
+// タップするまで YouTube を読み込まない（速さと、勝手に再生しないため）
+function VoiceMedia({ v }: { v: Voice }) {
+  const [playing, setPlaying] = useState(false);
+  const id = v.youtubeId && YT_ID.test(v.youtubeId) ? v.youtubeId : null;
+  if (!id) {
+    return (
+      <div className="ph" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="46" r="20" fill="none" stroke="var(--ink)" strokeWidth="1.4" />
+          <path d="M22 112 Q60 70 98 112" fill="none" stroke="var(--ink)" strokeWidth="1.4" />
+        </svg>
+        <span className="play">
+          ▶<small>30秒</small>
+        </span>
+        <span className="tag">動画か写真待ち</span>
+      </div>
+    );
+  }
+  if (playing) {
+    return (
+      <div className="ph video">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&cc_load_policy=1&rel=0`}
+          title={`会員の声：${v.label}`}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowFullScreen
+        />
+      </div>
+    );
+  }
+  return (
+    <button type="button" className="ph video" onClick={() => setPlaying(true)} aria-label={`会員の声の動画を再生（${v.label}・約30秒）`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
+      <span className="play">
+        ▶<small>30秒</small>
+      </span>
+    </button>
+  );
+}
 
 function useReducedMotion() {
   const [still, setStill] = useState(false);
@@ -450,19 +496,10 @@ export default function ChibaPage() {
             <ul className="voices">
               {VOICES.map((v) => (
                 <li className="vc" key={v.label}>
-                  <div className="ph" aria-hidden="true">
-                    <svg viewBox="0 0 120 120">
-                      <circle cx="60" cy="46" r="20" fill="none" stroke="var(--ink)" strokeWidth="1.4" />
-                      <path d="M22 112 Q60 70 98 112" fill="none" stroke="var(--ink)" strokeWidth="1.4" />
-                    </svg>
-                    <span className="play">
-                      ▶<small>30秒</small>
-                    </span>
-                    <span className="tag">動画か写真待ち</span>
-                  </div>
+                  <VoiceMedia v={v} />
                   <p className="q">{v.label}</p>
                   <blockquote>{v.text}</blockquote>
-                  <p className="who">名前の出し方は本人が選ぶ／業種・支部</p>
+                  <p className="who">{v.who ?? "名前の出し方は本人が選ぶ／業種・支部"}</p>
                 </li>
               ))}
             </ul>
