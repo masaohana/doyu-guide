@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 /*
@@ -82,18 +83,15 @@ function Arrow({ out = false }: { out?: boolean }) {
   );
 }
 
-function RollNum({ n }: { n: string }) {
+function RollNum({ n, still }: { n: string; still: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [rolled, setRolled] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !("IntersectionObserver" in window)
-    ) {
-      setRolled(true);
-      return;
+    if (!("IntersectionObserver" in window)) {
+      const id = requestAnimationFrame(() => setRolled(true));
+      return () => cancelAnimationFrame(id);
     }
     const io = new IntersectionObserver(
       (entries) => {
@@ -113,7 +111,7 @@ function RollNum({ n }: { n: string }) {
         <span
           className="col"
           key={i}
-          style={{ transform: rolled ? `translateY(-${d}em)` : "translateY(0)" }}
+          style={{ transform: rolled || still ? `translateY(-${d}em)` : "translateY(0)" }}
         >
           {"0123456789".split("").map((x) => (
             <span key={x}>{x}</span>
@@ -137,11 +135,23 @@ function Route({ on, id }: { on: 0 | 1 | 2; id?: string }) {
   );
 }
 
-function SectionHead({ n, en, title, intro }: { n: string; en: string; title: string; intro: string }) {
+function SectionHead({
+  n,
+  en,
+  title,
+  intro,
+  still,
+}: {
+  n: string;
+  en: string;
+  title: string;
+  intro: string;
+  still: boolean;
+}) {
   return (
     <div className="sh">
       <div className="shT">
-        <RollNum n={n} />
+        <RollNum n={n} still={still} />
         <div>
           <p className="en">{en}</p>
           <h2>{title}</h2>
@@ -366,6 +376,7 @@ export default function ChibaPage() {
           <div className="wrap">
             <Route on={0} />
             <SectionHead
+              still={still}
               n="01"
               en="First visit"
               title="初めての方へ"
@@ -396,6 +407,7 @@ export default function ChibaPage() {
           <div className="wrap">
             <Route on={1} />
             <SectionHead
+              still={still}
               n="02"
               en="Events"
               title="見学できる行事"
@@ -429,6 +441,7 @@ export default function ChibaPage() {
         <section className="band" id="voices">
           <div className="wrap">
             <SectionHead
+              still={still}
               n="03"
               en="Voices"
               title="会員の声"
@@ -487,9 +500,9 @@ export default function ChibaPage() {
       <footer className="band foot">
         <div className="wrap">
           このページは、同友会を初めて知る方のための非公式な入門ページです。正式な情報は各地同友会の公式サイトをご確認ください。
-          <a href="/" style={{ marginLeft: 8, textDecoration: "underline" }}>
+          <Link href="/" style={{ marginLeft: 8, textDecoration: "underline" }}>
             同友会の全体を3分で知る
-          </a>
+          </Link>
         </div>
       </footer>
 
