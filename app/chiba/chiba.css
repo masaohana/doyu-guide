@@ -160,6 +160,12 @@
 .chiba .seat .hit,.chiba .seat.you .hit,.chiba .seat:hover .hit{fill:transparent;stroke:none}
 .chiba .foot a{color:inherit}
 
-.chiba .ph.video{aspect-ratio:9/16;max-height:520px;width:100%;padding:0;border:0;overflow:hidden;background:#000;cursor:pointer;font:inherit;color:inherit}
-.chiba .ph.video img,.chiba .ph.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.chiba .ph.video:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.chiba .ph.photo{border:0;overflow:hidden}
+.chiba .ph.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chiba .loop{position:relative;aspect-ratio:16/6;border-radius:22px;overflow:hidden;background:var(--card);margin-bottom:22px}
+.chiba .loop video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chiba .loop.empty{border:1px dashed var(--sub);background:repeating-linear-gradient(135deg,transparent 0 14px,var(--hair) 14px 15px)}
+.chiba .loop .tag{position:absolute;left:12px;bottom:12px}
+.chiba .loopBtn{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:#0009;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.chiba .loopBtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (min-width:900px){.chiba .loop{aspect-ratio:21/7}}

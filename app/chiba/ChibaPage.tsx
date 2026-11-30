@@ -55,55 +55,78 @@ const EVENTS = [
 ];
 
 // 枠：掲載許可を確かめた写真・動画と本人の言葉だけを入れる
-// 動画は YouTube（限定公開でも可）に上げ、その動画IDを youtubeId に入れるだけで再生枠になる。
-// 空のあいだは「動画か写真待ち」の枠を出す。
-type Voice = { label: string; text: string; youtubeId?: string; who?: string };
+// 会員の声は写真と一言。photo に許可済みの写真（public/chiba/ 配下）を入れると枠が写真に変わる。
+type Voice = { label: string; text: string; photo?: string; who?: string };
 const VOICES: Voice[] = [
   { label: "First day", text: "「初めて例会に行った日の気持ち」を、本人の言葉で一言。" },
   { label: "Took home", text: "例会で持ち帰って、自分の会社でやってみたこと。" },
   { label: "To you", text: "これから見学に来る人への一言。" },
 ];
 
-const YT_ID = /^[A-Za-z0-9_-]{11}$/;
-
-// タップするまで YouTube を読み込まない（速さと、勝手に再生しないため）
-function VoiceMedia({ v }: { v: Voice }) {
-  const [playing, setPlaying] = useState(false);
-  const id = v.youtubeId && YT_ID.test(v.youtubeId) ? v.youtubeId : null;
-  if (!id) {
+function VoicePhoto({ v }: { v: Voice }) {
+  if (v.photo) {
     return (
-      <div className="ph" aria-hidden="true">
-        <svg viewBox="0 0 120 120">
-          <circle cx="60" cy="46" r="20" fill="none" stroke="var(--ink)" strokeWidth="1.4" />
-          <path d="M22 112 Q60 70 98 112" fill="none" stroke="var(--ink)" strokeWidth="1.4" />
-        </svg>
-        <span className="play">
-          ▶<small>30秒</small>
-        </span>
-        <span className="tag">動画か写真待ち</span>
-      </div>
-    );
-  }
-  if (playing) {
-    return (
-      <div className="ph video">
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&cc_load_policy=1&rel=0`}
-          title={`会員の声：${v.label}`}
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-        />
+      <div className="ph photo">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={v.photo} alt="" loading="lazy" />
       </div>
     );
   }
   return (
-    <button type="button" className="ph video" onClick={() => setPlaying(true)} aria-label={`会員の声の動画を再生（${v.label}・約30秒）`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
-      <span className="play">
-        ▶<small>30秒</small>
-      </span>
-    </button>
+    <div className="ph" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="46" r="20" fill="none" stroke="var(--ink)" strokeWidth="1.4" />
+        <path d="M22 112 Q60 70 98 112" fill="none" stroke="var(--ink)" strokeWidth="1.4" />
+      </svg>
+      <span className="tag">写真待ち</span>
+    </div>
+  );
+}
+
+// TOPの短い映像：音なし・6〜8秒のループ。軽くした webm/mp4 と最初のコマ（poster）を public/chiba/ に置き、
+// ここにパスを入れるだけで出る。空のあいだは「映像待ち」の枠。動きを減らす設定では止めた1枚だけ見せる。
+const HERO_LOOP = { webm: "", mp4: "", poster: "" };
+
+function HeroLoop({ still }: { still: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(false);
+  const has = Boolean(HERO_LOOP.poster && (HERO_LOOP.webm || HERO_LOOP.mp4));
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (still || paused) v.pause();
+    else v.play().catch(() => {});
+  }, [still, paused]);
+
+  if (!has) {
+    return (
+      <div className="loop empty" aria-hidden="true">
+        <span className="tag">映像待ち：例会の様子 6〜8秒・音なし</span>
+      </div>
+    );
+  }
+  return (
+    <div className="loop">
+      <video
+        ref={ref}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster={HERO_LOOP.poster}
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        {HERO_LOOP.webm && <source src={HERO_LOOP.webm} type="video/webm" />}
+        {HERO_LOOP.mp4 && <source src={HERO_LOOP.mp4} type="video/mp4" />}
+      </video>
+      {!still && (
+        <button type="button" className="loopBtn" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>
+          {paused ? "▶ 動かす" : "❚❚ 止める"}
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -280,6 +303,9 @@ export default function ChibaPage() {
 
       <main>
         <section className="band cb-hero">
+          <div className="wrap">
+            <HeroLoop still={still} />
+          </div>
           <div className="wrap heroGrid">
             <div>
               <p className="en">For first-timers（はじめての方へ）</p>
@@ -496,7 +522,7 @@ export default function ChibaPage() {
             <ul className="voices">
               {VOICES.map((v) => (
                 <li className="vc" key={v.label}>
-                  <VoiceMedia v={v} />
+                  <VoicePhoto v={v} />
                   <p className="q">{v.label}</p>
                   <blockquote>{v.text}</blockquote>
                   <p className="who">{v.who ?? "名前の出し方は本人が選ぶ／業種・支部"}</p>
@@ -504,7 +530,7 @@ export default function ChibaPage() {
               ))}
             </ul>
             <p className="note">
-              枠です。掲載許可を書面かメッセージで確かめた動画・写真と言葉だけを入れます。動画はタップで再生し、字幕をつけます。
+              枠です。掲載許可を書面かメッセージで確かめた写真と言葉だけを入れます。
             </p>
           </div>
         </section>
