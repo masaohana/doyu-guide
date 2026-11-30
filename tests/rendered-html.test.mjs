@@ -185,21 +185,39 @@ test("includes a site-specific social preview image", async () => {
   assert.match(html, /summary_large_image/);
 });
 
-test("renders the Chiba first-timer page", async () => {
+test("renders the Chiba top page", async () => {
   const response = await render("/chiba");
   assert.equal(response.status, 200);
-
   const html = await response.text();
   assert.match(html, /DOYU! 千葉｜同友会って、どんな会？/);
   assert.match(html, /何の会/);
   assert.match(html, /集まる人/);
   assert.match(html, /最初の一歩/);
-  assert.match(html, /href="#first"/);
-  assert.match(html, /例会の流れ/);
-  assert.match(html, /https:\/\/www\.doyu\.jp\/eventlists/);
+  assert.match(html, /href="\/chiba\/first\/"/);
   assert.match(html, /<video[^>]*muted/);
   assert.match(html, /sample-hero\.jpg/);
+  assert.match(html, /下書き：/);
 });
+
+for (const [path, title, must] of [
+  ["/chiba/first", "初めての方へ｜DOYU! 千葉", /例会の流れ/],
+  ["/chiba/events", "見学できる行事｜DOYU! 千葉", /https:\/\/www\.doyu\.jp\/eventlists/],
+  ["/chiba/voices", "会員の声｜DOYU! 千葉", /写真待ち/],
+  ["/chiba/faq", "よくある質問｜DOYU! 千葉", /会員でなくても参加できますか/],
+  ["/chiba/official", "公式窓口｜DOYU! 千葉", /https:\/\/www\.doyu\.jp\/org\/links/],
+]) {
+  test(`renders the Chiba page ${path}`, async () => {
+    const response = await render(path);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.ok(html.includes(title), `title ${title}`);
+    assert.match(html, must);
+    // どのページにもメニューと全ページへのリンクがある
+    for (const href of ["/chiba/", "/chiba/first/", "/chiba/events/", "/chiba/voices/", "/chiba/faq/", "/chiba/official/"]) {
+      assert.ok(html.includes(`href="${href}"`), `link ${href} on ${path}`);
+    }
+  });
+}
 
 test("Chiba hero loop sample files exist and stay light", async () => {
   const { stat } = await import("node:fs/promises");
