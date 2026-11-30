@@ -184,3 +184,17 @@ test("includes a site-specific social preview image", async () => {
   );
   assert.match(html, /summary_large_image/);
 });
+
+test("renders the Chiba first-timer page", async () => {
+  const response = await render("/chiba");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /DOYU! 千葉｜同友会って、どんな会？/);
+  assert.match(html, /何の会/);
+  assert.match(html, /集まる人/);
+  assert.match(html, /最初の一歩/);
+  assert.match(html, /href="#first"/);
+  assert.match(html, /例会の流れ/);
+  assert.match(html, /https:\/\/www\.doyu\.jp\/eventlists/);
+});
