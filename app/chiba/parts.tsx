@@ -2,21 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { HERO_LOOP, MODES, PAGES, ROUTE, SEATS, type Mode, type Voice } from "./data";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { HERO_LOOP, MODES, PAGES, ROUTE, SEATS, type Mode } from "./data";
 
 const norm = (p: string | null) => (p ?? "/chiba/").replace(/\/?$/, "/");
 
-export function useReducedMotion() {
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setStill(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-  return still;
+const RM = "(prefers-reduced-motion: reduce)";
+const subRM = (cb: () => void) => {
+  const mq = window.matchMedia(RM);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+// 判定できるまでは「動かさない」を既定にする（サーバー描画と最初の描画は静止）
+export function useReducedMotion(serverDefault = true) {
+  return useSyncExternalStore(
+    subRM,
+    () => window.matchMedia(RM).matches,
+    () => serverDefault,
+  );
 }
 
 export function Arrow({ out = false }: { out?: boolean }) {
@@ -106,7 +109,8 @@ export function Route() {
 }
 
 function RollNum({ n }: { n: string }) {
-  const still = useReducedMotion();
+  // 飾りの数字なので、最初は00から始めて見えたら回す（動きを減らす設定なら最初から止めた表示）
+  const still = useReducedMotion(false);
   const ref = useRef<HTMLSpanElement>(null);
   const [rolled, setRolled] = useState(false);
   useEffect(() => {
@@ -146,7 +150,13 @@ export function PageHead({ n, en, title, intro }: { n: string; en: string; title
   return (
     <div className="sh">
       <div className="shT">
-        <RollNum n={n} />
+        {/^\d+$/.test(n) ? (
+          <RollNum n={n} />
+        ) : (
+          <span className="num plain" aria-hidden="true">
+            {n}
+          </span>
+        )}
         <div>
           <p className="en">{en}</p>
           <h1>{title}</h1>
@@ -260,7 +270,7 @@ export function TablePlan() {
         <p className="en">席に触れてみて</p>
       </div>
       <div className="fig" data-mode={mode}>
-        <svg viewBox="0 0 400 344" role="img" aria-labelledby="sceneT">
+        <svg viewBox="0 0 400 344" role="group" aria-labelledby="sceneT">
           <title id="sceneT">例会のテーブルの見取り図。報告者の席と、5つの席がある。</title>
           <g className="g listen">
             <path d="M200 62 L120 196 A90 50 0 0 0 280 196 Z" fill="var(--acc)" opacity=".3" />
@@ -312,8 +322,8 @@ export function TablePlan() {
                 }
               }}
             >
-              {/* 押せる範囲を44px以上にするための透明な円 */}
-              <circle r="24" fill="transparent" stroke="none" className="hit" />
+              {/* 押せる範囲を広げる透明な円。390px幅で直径約49px */}
+              <circle r="28" fill="transparent" stroke="none" className="hit" />
               <circle r="17" />
               <text x={s.tx} y={s.ty} textAnchor={s.anchor}>
                 あなた
@@ -355,26 +365,6 @@ export function TablePlan() {
   );
 }
 
-export function VoicePhoto({ v }: { v: Voice }) {
-  if (v.photo) {
-    return (
-      <div className="ph photo">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={v.photo} alt="" loading="lazy" />
-      </div>
-    );
-  }
-  return (
-    <div className="ph" aria-hidden="true">
-      <svg viewBox="0 0 120 120">
-        <circle cx="60" cy="46" r="20" fill="none" stroke="var(--ink)" strokeWidth="1.4" />
-        <path d="M22 112 Q60 70 98 112" fill="none" stroke="var(--ink)" strokeWidth="1.4" />
-      </svg>
-      <span className="tag">写真待ち</span>
-    </div>
-  );
-}
-
 /* スマホ下の固定バー：少しスクロールしたら、そのページの次の一歩を出す */
 export function StickyBar() {
   const path = norm(usePathname());
@@ -386,11 +376,12 @@ export function StickyBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [path]);
 
-  if (path === "/chiba/official/") return null;
+  if (path === "/chiba/official/" || path === "/chiba/share/") return null;
   const idx = ROUTE.findIndex((r) => r.href === path);
   const next = idx >= 0 ? ROUTE[idx + 1] : ROUTE[0];
   return (
-    <nav className={`bar${show ? " show" : ""}`} aria-label="次の一歩">
+    // 隠れているあいだはTab移動と読み上げの対象から外す
+    <nav className={`bar${show ? " show" : ""}`} aria-label="次の一歩" inert={!show} aria-hidden={!show}>
       <Link className="btn main" href={next.href}>
         {next.title}
         <Arrow />

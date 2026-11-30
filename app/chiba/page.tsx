@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FACTS, PAGES } from "./data";
 import { Arrow, HeroLoop, WordsBand } from "./parts";
+import { LatestGallery } from "./posts";
 
 export const metadata: Metadata = {
   title: "DOYU! 千葉｜同友会って、どんな会？",
@@ -41,11 +42,35 @@ export default function ChibaTop() {
               初めての方へ
               <Arrow />
             </Link>
+            <Link className="btn line" href="/chiba/posts/">
+              みんなの投稿を見る
+              <Arrow />
+            </Link>
           </div>
         </div>
       </section>
 
       <WordsBand />
+
+      <section className="band" aria-labelledby="latestH">
+        <div className="wrap">
+          <p className="en">Latest posts（千葉県内のいろんな支部から）</p>
+          <h2 className="idxH" id="latestH">
+            いま、千葉の例会では。
+          </h2>
+          <LatestGallery />
+          <div className="cta">
+            <Link className="btn line" href="/chiba/posts/">
+              投稿をもっと見る
+              <Arrow />
+            </Link>
+            <Link className="btn line" href="/chiba/share/">
+              投稿する
+              <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section className="band">
         <div className="wrap">

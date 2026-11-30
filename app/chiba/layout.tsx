@@ -11,7 +11,7 @@ export default function ChibaLayout({ children }: { children: ReactNode }) {
       <link rel="stylesheet" href={FONT_HREF} precedence="default" />
       {DRAFT_NOTICE && (
         <p className="draftBar" role="note">
-          下書き：行事・よくある質問・映像・会員の声は見本です
+          下書き：投稿・支部名・行事・よくある質問・映像は見本です
         </p>
       )}
       <SiteHeader />
@@ -25,6 +25,10 @@ export default function ChibaLayout({ children }: { children: ReactNode }) {
                 {p.title}
               </Link>
             ))}
+            <Link href="/chiba/share/">
+              <span className="no">+</span>
+              投稿する
+            </Link>
           </nav>
           <p>
             このサイトは、同友会を初めて知る方のための非公式な入門サイトです。正式な情報は各地同友会の公式サイトをご確認ください。

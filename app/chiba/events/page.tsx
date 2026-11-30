@@ -13,7 +13,7 @@ export default function EventsPage() {
     <section className="band">
       <div className="wrap">
         <Route />
-        <PageHead n="02" en="Events" title="見学できる行事" intro="気になる日があれば、公式ページで詳細を見てください。" />
+        <PageHead n="03" en="Events" title="見学できる行事" intro="気になる日があれば、公式ページで詳細を見てください。" />
         <ul className="events">
           {EVENTS.map((ev) => (
             <li key={ev.date}>

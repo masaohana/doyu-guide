@@ -197,12 +197,16 @@ test("renders the Chiba top page", async () => {
   assert.match(html, /<video[^>]*muted/);
   assert.match(html, /sample-hero\.jpg/);
   assert.match(html, /下書き：/);
+  assert.match(html, /href="\/chiba\/posts\/p10\/"/);
+  assert.match(html, /href="\/chiba\/share\/"/);
 });
 
 for (const [path, title, must] of [
   ["/chiba/first", "初めての方へ｜DOYU! 千葉", /例会の流れ/],
   ["/chiba/events", "見学できる行事｜DOYU! 千葉", /https:\/\/www\.doyu\.jp\/eventlists/],
-  ["/chiba/voices", "会員の声｜DOYU! 千葉", /写真待ち/],
+  ["/chiba/posts", "みんなの投稿｜DOYU! 千葉", /class="gallery"[\s\S]*<video[^>]*preload="none"/],
+  ["/chiba/posts/p09", "採用の失敗談から始まった、11月の例会｜みんなの投稿｜DOYU! 千葉", /見本支部Aの、ほかの投稿/],
+  ["/chiba/share", "投稿する｜DOYU! 千葉", /このサイトに載せる許可|個人の情報は入っていません/],
   ["/chiba/faq", "よくある質問｜DOYU! 千葉", /会員でなくても参加できますか/],
   ["/chiba/official", "公式窓口｜DOYU! 千葉", /https:\/\/www\.doyu\.jp\/org\/links/],
 ]) {
@@ -213,7 +217,7 @@ for (const [path, title, must] of [
     assert.ok(html.includes(title), `title ${title}`);
     assert.match(html, must);
     // どのページにもメニューと全ページへのリンクがある
-    for (const href of ["/chiba/", "/chiba/first/", "/chiba/events/", "/chiba/voices/", "/chiba/faq/", "/chiba/official/"]) {
+    for (const href of ["/chiba/", "/chiba/first/", "/chiba/posts/", "/chiba/events/", "/chiba/faq/", "/chiba/official/"]) {
       assert.ok(html.includes(`href="${href}"`), `link ${href} on ${path}`);
     }
   });
@@ -225,4 +229,33 @@ test("Chiba hero loop sample files exist and stay light", async () => {
     const s = await stat(new URL(`../public/chiba/${f}`, import.meta.url));
     assert.ok(s.size < 1_500_000, `${f} is ${s.size} bytes`);
   }
+});
+
+test("Chiba accessibility fixes from the independent review", async () => {
+  const html = await (await render("/chiba/first")).text();
+  // ① 隠れている固定バーはTab移動と読み上げから外れている
+  assert.match(html, /<nav class="bar" aria-label="次の一歩" inert="" aria-hidden="true">/);
+  // ③ 席の押せる範囲は半径28（390px幅で直径約49px）、見取り図は操作できるグループ
+  assert.match(html, /<svg viewBox="0 0 400 344" role="group"/);
+  assert.match(html, /<circle r="28" fill="transparent"/);
+  assert.ok(!/role="img" aria-labelledby="sceneT"/.test(html));
+  // ② 最初の描画では映像を自動再生しない（動きを減らす設定の判定が済むまで静止）
+  const top = await (await render("/chiba")).text();
+  assert.ok(!/<video[^>]*autoplay/i.test(top), "no autoplay attribute in the first render");
+});
+
+test("Chiba post media stay light and every sample post has media", async () => {
+  const { stat, readdir } = await import("node:fs/promises");
+  const dir = new URL("../public/chiba/media/", import.meta.url);
+  const files = await readdir(dir);
+  let total = 0;
+  for (const f of files) {
+    const s = await stat(new URL(f, dir));
+    total += s.size;
+    assert.ok(s.size < 300_000, `${f} is ${s.size} bytes`);
+  }
+  assert.ok(total < 1_500_000, `all post media ${total} bytes`);
+  const data = await readFile(new URL("../app/chiba/data.ts", import.meta.url), "utf8");
+  const posts = data.split("export const POSTS")[1];
+  assert.equal((posts.match(/id: "p\d+"/g) ?? []).length, (posts.match(/media: \[/g) ?? []).length);
 });
