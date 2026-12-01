@@ -20,6 +20,23 @@ import { Arrow, useReducedMotion } from "./parts";
 const sortNew = (list: Post[]) => [...list].sort((a, b) => b.date.localeCompare(a.date));
 
 /* 大きく見る画面が開いているか（開いているあいだは背後の一覧の動画を止める） */
+/* 詳細ページで自動再生してよい動画は1本だけ。いちばん大きく見えているものを選ぶ */
+const strips = new Map<HTMLVideoElement, { ratio: number; sync: () => void }>();
+let stripOwner: HTMLVideoElement | null = null;
+function pickStrip() {
+  let best: HTMLVideoElement | null = null;
+  let top = 0;
+  for (const [v, s] of strips) {
+    if (s.ratio > top) {
+      top = s.ratio;
+      best = v;
+    }
+  }
+  if (best === stripOwner) return;
+  stripOwner = best;
+  strips.forEach((s) => s.sync());
+}
+
 let viewerOpen = false;
 const viewerSubs = new Set<() => void>();
 function setViewerOpen(v: boolean) {
@@ -53,7 +70,8 @@ export function MediaView({ m, mode }: { m: Media; mode: "tile" | "strip" | "ful
       v.pause();
     };
     const sync = () => {
-      if (still || behind || document.hidden || !seen || userPaused.current) stop();
+      const mine = mode !== "strip" || stripOwner === v;
+      if (still || behind || document.hidden || !seen || !mine || userPaused.current) stop();
       else v.play().catch(() => {});
     };
     const onPause = () => {
@@ -68,17 +86,27 @@ export function MediaView({ m, mode }: { m: Media; mode: "tile" | "strip" | "ful
     document.addEventListener("visibilitychange", sync);
     let io: IntersectionObserver | undefined;
     if (mode !== "full" && "IntersectionObserver" in window) {
+      const need = mode === "strip" ? 0.7 : 0.5;
+      if (mode === "strip") strips.set(v, { ratio: 0, sync });
       io = new IntersectionObserver(
         ([e]) => {
-          seen = e.isIntersecting;
+          seen = e.isIntersecting && e.intersectionRatio >= need;
+          if (mode === "strip") {
+            strips.set(v, { ratio: seen ? e.intersectionRatio : 0, sync });
+            pickStrip();
+          }
           sync();
         },
-        { threshold: mode === "strip" ? 0.7 : 0.5 },
+        { threshold: [0, need, 1] },
       );
       io.observe(v);
     } else sync();
     return () => {
       io?.disconnect();
+      if (strips.delete(v)) {
+        if (stripOwner === v) stripOwner = null;
+        pickStrip();
+      }
       document.removeEventListener("visibilitychange", sync);
       v.removeEventListener("pause", onPause);
       v.removeEventListener("play", onPlay);

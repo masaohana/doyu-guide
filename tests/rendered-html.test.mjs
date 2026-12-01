@@ -272,6 +272,8 @@ test("Chiba video playback follows the second independent review", async () => {
   const src = await readFile(new URL("../app/chiba/posts.tsx", import.meta.url), "utf8");
   // ① 詳細の横めくりは strip（見えている1本だけ）、拡大中は背後を止め、タブが隠れたら止める
   assert.match(src, /mode="strip"/);
+  assert.match(src, /e\.isIntersecting && e\.intersectionRatio >= need/);
+  assert.match(src, /const mine = mode !== "strip" \|\| stripOwner === v/);
   assert.match(src, /setViewerOpen\(true\)/);
   assert.match(src, /visibilitychange/);
   assert.match(src, /userPaused/);
