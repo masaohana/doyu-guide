@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { PageHead } from "../parts";
-import { ShareForm } from "../posts";
+import { SHARE_ENDPOINT } from "../data";
+import { ShareForm } from "./form";
+import { endpointOf } from "./send";
 
 export const metadata: Metadata = {
   title: "投稿する｜DOYU! 千葉",
@@ -18,9 +20,11 @@ export default function SharePage() {
           title="投稿する"
           intro="例会の様子、持ち帰ってやってみたこと、これから来る人へのひとこと。担当者が読んで承認したものだけが載ります。"
         />
-        <p className="draftNote" role="note">
-          見本のフォームです。まだ送信はされません。
-        </p>
+        {!endpointOf(SHARE_ENDPOINT) && (
+          <p className="draftNote" role="note">
+            受付の準備中です。いまは「確かめる」画面までお試しいただけます（送信はされません）。
+          </p>
+        )}
         <ShareForm />
       </div>
     </section>

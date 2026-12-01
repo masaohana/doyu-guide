@@ -300,3 +300,21 @@ test("Chiba post media stay light and every sample post has media", async () => 
   const posts = data.split("export const POSTS")[1];
   assert.equal((posts.match(/id: "p\d+"/g) ?? []).length, (posts.match(/media: \[/g) ?? []).length);
 });
+
+test("Chiba share form sends only to an Apps Script endpoint and keeps secrets out of the repo", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await (await render("/chiba/share")).text();
+  assert.match(html, /合言葉/);
+  assert.match(html, /class="trap" aria-hidden="true"/);
+  assert.match(html, /受付の準備中です/);
+  assert.doesNotMatch(html, /action="http/);
+  const send = await readFile(new URL("../app/chiba/share/send.ts", import.meta.url), "utf8");
+  assert.ok(send.includes(String.raw`/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/`));
+  assert.match(send, /"image\/jpeg", 0\.82/);
+  const gs = await readFile(new URL("../receiver/share-receiver.gs", import.meta.url), "utf8");
+  assert.match(gs, /getScriptProperties\(\)/);
+  assert.doesNotMatch(gs, /PASSCODE\s*=\s*['"]/);
+  assert.match(gs, /a === b/);
+  const approved = await readFile(new URL("../app/chiba/approved-posts.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(approved, /@[\w-]+\.|(?<![\w-])0\d{1,3}-\d{2,4}-\d{4}(?![\w-])/);
+});

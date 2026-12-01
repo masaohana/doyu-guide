@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type PointerEvent } from "react";
 import {
   AREAS,
   BRANCHES,
@@ -13,7 +13,6 @@ import {
   kindOf,
   type Media,
   type Post,
-  type PostKind,
 } from "./data";
 import { Arrow, useReducedMotion } from "./parts";
 
@@ -396,179 +395,5 @@ export function PostsBrowser() {
       </p>
       {list.length > 0 ? <Gallery posts={list} /> : <p className="empty">この条件の投稿は、まだありません。</p>}
     </>
-  );
-}
-
-/* 投稿フォームの見本。送信はしない（受付の仕組みが決まるまで） */
-const PHONE = /0\d{1,4}[-ー−‐\s]?\d{1,4}[-ー−‐\s]?\d{3,4}/;
-const MAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
-const MAX_BODY = 400;
-const MAX_FILES = 4;
-
-type Picked = { name: string; video: boolean; url: string; w: number; h: number };
-
-export function ShareForm() {
-  const uid = useId();
-  const [kind, setKind] = useState<PostKind>("reikai");
-  const [branch, setBranch] = useState("");
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState("");
-  const [by, setBy] = useState("");
-  const [files, setFiles] = useState<Picked[]>([]);
-  const [tooMany, setTooMany] = useState(false);
-  const [preview, setPreview] = useState<Post | null>(null);
-
-  const published = `${title}\n${body}\n${by}`;
-  const leak = PHONE.test(published) ? "電話番号" : MAIL.test(published) ? "メールアドレス" : "";
-
-  const pick = (list: FileList | null) => {
-    files.forEach((f) => URL.revokeObjectURL(f.url));
-    const arr = Array.from(list ?? []);
-    setTooMany(arr.length > MAX_FILES);
-    // 選んだ写真・動画はこの画面の中だけで見せる（どこにも送らない）
-    setFiles(
-      arr.slice(0, MAX_FILES).map((f) => ({ name: f.name, video: f.type.startsWith("video/"), url: URL.createObjectURL(f), w: 4, h: 3 })),
-    );
-  };
-
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (leak) return;
-    setPreview({
-      id: "preview",
-      date: new Date().toISOString().slice(0, 10),
-      branch: branch as Post["branch"],
-      kind,
-      title,
-      body,
-      by,
-      media: files.map((f) => ({ type: f.video ? "video" : "image", src: f.url, w: f.w, h: f.h, alt: "" })),
-      sample: true,
-    });
-  };
-
-  if (preview) {
-    return (
-      <div className="sent" role="status">
-        <p className="en">Preview（見本のため、送信していません）</p>
-        <h2 className="h2s">承認されると、こう載ります。</h2>
-        <div className="pv">
-          {preview.media.length > 0 && <MediaStrip p={preview} />}
-          <PostMeta p={preview} />
-          <p className="pvTitle">{preview.title}</p>
-          <p className="pFull">{preview.body}</p>
-          <p className="pBy">{preview.by}</p>
-        </div>
-        <p className="note">実際の受付が始まったら、ここで送信されて、担当者の確認待ちになります。</p>
-        <button type="button" className="btn line" onClick={() => setPreview(null)}>
-          書き直す
-          <Arrow />
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <form className="share" onSubmit={submit}>
-      <label className="fld drop">
-        <span className="lb">写真・動画（4つまで。動画は30秒まで・音は消して載せます）</span>
-        <input type="file" accept="image/*,video/*" multiple onChange={(e) => pick(e.target.files)} />
-        {files.length > 0 && (
-          <span className="thumbs">
-            {files.map((f) => (
-              <span key={f.url} className="th">
-                {f.video ? (
-                  <video src={f.url} muted playsInline preload="metadata" aria-hidden="true" />
-                ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={f.url} alt="" />
-                )}
-                <span className="thN">{f.video ? "動画" : "写真"}</span>
-              </span>
-            ))}
-          </span>
-        )}
-        {tooMany && <span className="hint">5つ目からは載せられないので、最初の4つにしました。</span>}
-      </label>
-      {files.length > 0 && (
-        <label className="check must">
-          <input type="checkbox" required />
-          <span>写っている全員から、このサイトに載せる許可をもらいました（必須）</span>
-        </label>
-      )}
-
-      <fieldset>
-        <legend>種類</legend>
-        <div className="seg">
-          {KINDS.map((k) => (
-            <label key={k.value}>
-              <input type="radio" name="kind" value={k.value} checked={kind === k.value} onChange={() => setKind(k.value)} />
-              <span>{k.label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <label className="fld">
-        <span className="lb">支部</span>
-        <select required value={branch} onChange={(e) => setBranch(e.target.value)}>
-          <option value="">選んでください</option>
-          {AREAS.map((a) => (
-            <optgroup key={a.id} label={a.name}>
-              {BRANCHES.filter((b) => b.area === a.id).map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.name}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-      </label>
-
-      <label className="fld">
-        <span className="lb">タイトル</span>
-        <input required maxLength={40} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="例：討論のあと、机の上はこうなる" />
-      </label>
-
-      <label className="fld">
-        <span className="lb">
-          ひとこと <small>{body.length}/{MAX_BODY}字</small>
-        </span>
-        <textarea required rows={5} maxLength={MAX_BODY} value={body} onChange={(e) => setBody(e.target.value)} placeholder="例会で印象に残ったこと、持ち帰ってやってみたこと" />
-      </label>
-
-      <label className="fld">
-        <span className="lb">表示名</span>
-        <input required maxLength={30} value={by} onChange={(e) => setBy(e.target.value)} placeholder="例：◯◯支部・建設業" aria-describedby={`${uid}-by`} />
-        <span className="hint" id={`${uid}-by`}>
-          個人の名前は載せません。支部名と業種くらいがおすすめです。
-        </span>
-      </label>
-
-      {leak && (
-        <p className="warn" role="alert">
-          {leak}のような文字が入っています。投稿には載せられないので、消してください。
-        </p>
-      )}
-
-      <label className="fld">
-        <span className="lb">連絡先メール（公開しません）</span>
-        <input type="email" required autoComplete="email" aria-describedby={`${uid}-mail`} />
-        <span className="hint" id={`${uid}-mail`}>
-          確認したいことがあるときだけ、担当者から連絡します。
-        </span>
-      </label>
-
-      <label className="check">
-        <input type="checkbox" required />
-        <span>写真・動画・文章に、ほかの人の名前・電話番号・住所など個人の情報は入っていません</span>
-      </label>
-
-      <p className="note">送っていただいた投稿は、担当者が読んで承認したものだけが載ります。</p>
-      <button type="submit" className="btn main">
-        内容を確かめる
-        <Arrow />
-      </button>
-    </form>
   );
 }

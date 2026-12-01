@@ -332,3 +332,5 @@
   .chiba .tile>a:hover .tMedia img,.chiba .tile>a:hover .tMedia video{transform:none}
   .chiba .vStage img,.chiba .vStage video{animation:none}
 }
+.chiba .share .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.chiba .share .btn[disabled]{opacity:.5;cursor:not-allowed}

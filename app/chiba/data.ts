@@ -1,3 +1,4 @@
+import { APPROVED_POSTS } from "./approved-posts";
 /*
  * DOYU! 千葉版の中身。
  * 「サンプル」の行事・FAQ・会員の声・映像は、v4（Codex版）の文言とURL、掲載許可を確かめた素材に
@@ -221,8 +222,8 @@ const M = "/chiba/media/";
 const img = (f: string, w: number, h: number, alt: string): Media => ({ type: "image", src: `${M}${f}.webp`, w, h, alt });
 const vid = (f: string, w: number, h: number, alt: string): Media => ({ type: "video", src: `${M}${f}.mp4`, poster: `${M}${f}.webp`, w, h, alt });
 
-// 見本データ。中身は架空、写真・動画は人の写らない作りもの。本物の投稿に置き換えたら sample を外す。
-export const POSTS: Post[] = [
+// 見本データ。中身は架空、写真・動画は人の写らない作りもの。承認済みの投稿が増えたら減らしていく。
+const SAMPLE_POSTS: Post[] = [
   {
     id: "p10",
     date: "2026-11-28",
@@ -335,6 +336,12 @@ export const POSTS: Post[] = [
     sample: true,
   },
 ];
+
+// 承認済みの投稿（scripts/import-approved-posts.mjs が approved-posts.ts を書き出す）を先に、見本をあとに並べる
+export const POSTS: Post[] = [...APPROVED_POSTS, ...SAMPLE_POSTS];
+
+// 投稿フォームの送り先（Google Apps Script のウェブアプリURL）。ビルド時に設定する。空なら送信しない
+export const SHARE_ENDPOINT = process.env.NEXT_PUBLIC_SHARE_ENDPOINT ?? "";
 
 export const branchOf = (id: BranchId) => BRANCHES.find((b) => b.id === id)!;
 export const areaOf = (id: BranchId) => AREAS.find((a) => a.id === branchOf(id).area)!;
