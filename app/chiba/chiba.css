@@ -108,7 +108,10 @@
 .chiba .events .d{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:30px;line-height:1;white-space:nowrap}
 .chiba .events .d small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:6px}
 .chiba .events .t{font-weight:700}
-.chiba .events .m{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.chiba .events .m{display:block;font-size:13px;color:var(--sub);font-weight:500;margin-top:3px;line-height:1.6}
+.chiba .events .m b{color:var(--ink);font-weight:700;margin-right:6px}
+.chiba .events .t{display:block;line-height:1.5;margin-bottom:4px}
+.chiba .events .host{font-size:12px}
 .chiba .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--acc);color:var(--accInk);margin-right:8px;vertical-align:2px}
 .chiba .voice{display:grid;gap:12px;margin-top:28px}
 @media(min-width:760px){

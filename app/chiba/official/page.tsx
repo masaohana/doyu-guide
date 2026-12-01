@@ -28,7 +28,7 @@ export default function OfficialPage() {
             </a>
           ))}
         </div>
-        <p className="note">サンプル：千葉の公式窓口と登録リンクは、v4の表記とURLをそのまま使います。</p>
+        <p className="note">行事への申込みは「千葉の行事案内」から。入会やお問い合わせは、千葉県中小企業家同友会の公式サイトをご覧ください。</p>
       </div>
     </section>
   );

@@ -11,7 +11,7 @@ export default function ChibaLayout({ children }: { children: ReactNode }) {
       <link rel="stylesheet" href={FONT_HREF} precedence="default" />
       {DRAFT_NOTICE && (
         <p className="draftBar" role="note">
-          下書き：投稿・支部名・行事・よくある質問・映像は見本です
+          下書き：投稿・支部名・よくある質問・映像は見本です（行事は実際の案内から）
         </p>
       )}
       <SiteHeader />

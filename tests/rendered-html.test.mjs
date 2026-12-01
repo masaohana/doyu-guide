@@ -203,7 +203,7 @@ test("renders the Chiba top page", async () => {
 
 for (const [path, title, must] of [
   ["/chiba/first", "初めての方へ｜DOYU! 千葉", /例会の流れ/],
-  ["/chiba/events", "見学できる行事｜DOYU! 千葉", /https:\/\/www\.doyu\.jp\/eventlists/],
+  ["/chiba/events", "見学できる行事｜DOYU! 千葉", /https:\/\/chiba\.e-doyu\.jp\/s\.event\//],
   ["/chiba/posts", "みんなの投稿｜DOYU! 千葉", /class="gallery"[\s\S]*<video[^>]*preload="none"/],
   ["/chiba/posts/p09", "採用の失敗談から始まった、11月の例会｜みんなの投稿｜DOYU! 千葉", /見本支部Aの、ほかの投稿/],
   ["/chiba/share", "投稿する｜DOYU! 千葉", /このサイトに載せる許可|個人の情報は入っていません/],
@@ -242,6 +242,21 @@ test("Chiba accessibility fixes from the independent review", async () => {
   // ② 最初の描画では映像を自動再生しない（動きを減らす設定の判定が済むまで静止）
   const top = await (await render("/chiba")).text();
   assert.ok(!/<video[^>]*autoplay/i.test(top), "no autoplay attribute in the first render");
+});
+
+test("Chiba events are real, open to non-members and carry no personal contacts", async () => {
+  const html = await (await render("/chiba/events")).text();
+  for (const t of ["銚子エリア 同友会を知る会", "新会員オリエンテーション", "東総支部例会「望年会とゴルフ」", "同友会大学（スポット参加）"]) {
+    assert.ok(html.includes(t), `${t} is listed`);
+  }
+  assert.ok(!/class="tag">サンプル/.test(html), "no sample tag on events");
+  // 個人の電話・メール・報告者名は載せない（事務局の代表番号も載せず、申込みは公式の行事案内へ）
+  assert.ok(!/(?<![\w-])0\d{1,3}-\d{2,4}-\d{4}(?![\w-])/.test(html), "no phone numbers");
+  assert.ok(!/[\w.+-]+@[\w-]+\.[\w.]+/.test(html), "no email addresses");
+  for (const name of ["和泉", "根本", "棟", "石塚", "眞山"]) assert.ok(!html.includes(name), `no personal name ${name}`);
+  const official = await (await render("/chiba/official")).text();
+  assert.match(official, /href="https:\/\/chiba\.e-doyu\.jp\/s\.event\/"/);
+  assert.match(official, /href="https:\/\/chiba\.doyu\.jp\/"/);
 });
 
 test("Chiba video playback follows the second independent review", async () => {

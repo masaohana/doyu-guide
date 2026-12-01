@@ -58,16 +58,112 @@ export const STEPS = [
 // サンプル：v4の初参加FAQに差し替える
 export const FAQ = [
   { q: "投稿はすぐに載りますか？", a: "いいえ。送っていただいた投稿は、担当者が読んで承認したものだけが載ります。写真は写っている全員の掲載許可が必要です。" },
-  { q: "会員でなくても参加できますか？", a: "行事によって違います。各行事の公式ページにある参加条件を確認してください。" },
+  { q: "会員でなくても参加できますか？", a: "参加できる行事があります。「同友会を知る会」や「新会員オリエンテーション」は、入会を考えている方に向けた会です。条件は行事ごとに違うので、申込み前に公式の行事案内で確かめてください。" },
   { q: "例会では何をするのですか？", a: "一人の経営者が自分の経営体験を報告し、そのあとグループに分かれて話し合います。" },
   { q: "費用はかかりますか？", a: "行事ごとに公式ページに載っています。分からないときは公式の窓口に問い合わせてください。" },
 ];
 
-// サンプル：v4にある千葉の公式行事（名称・日付・会場・URL）に差し替える
-export const EVENTS = [
-  { date: "12.◯", href: "https://www.doyu.jp/eventlists" },
-  { date: "01.◯", href: "https://www.doyu.jp/eventlists" },
-  { date: "02.◯", href: "https://www.doyu.jp/eventlists" },
+/*
+ * 見学できる行事（実際の行事）。
+ * 出典：千葉県中小企業家同友会の各行事の案内チラシ（2026年12月1日に受け取った東ブロック会の資料）。
+ * 載せるのは、案内に「会員以外も参加できる」「入会を検討している方へ」とはっきり書いてある行事だけ。
+ * 個人の名前・電話番号・メールは載せない。報告者は名前を出さず、テーマだけ。
+ * 終わった行事は画面で自動的に隠れる（end の日付を過ぎたら）。
+ */
+export const CHIBA_HOME = "https://chiba.doyu.jp/";
+export const CHIBA_EVENTS = "https://chiba.e-doyu.jp/s.event/";
+
+export type ChibaEvent = {
+  id: string;
+  date: string; // YYYY-MM-DD
+  wd: string;
+  title: string;
+  host: string;
+  time: string;
+  place: string;
+  fee: string;
+  who: string;
+  about?: string;
+  href: string;
+};
+
+export const EVENTS: ChibaEvent[] = [
+  {
+    id: "college-1204",
+    date: "2026-12-04",
+    wd: "金",
+    title: "同友会大学（スポット参加）「憲法」って、自分たちの生活・経営にどう関わるの？",
+    host: "千葉県中小企業家同友会",
+    time: "17:00〜20:00",
+    place: "千葉同友会 事務所7F＋Zoom",
+    fee: "会員以外 10,000円（会員企業 8,000円）",
+    who: "幹部社員・会員以外の方も参加できます",
+    href: "https://chiba.doyu.jp/college",
+  },
+  {
+    id: "orientation-1211",
+    date: "2026-12-11",
+    wd: "金",
+    title: "新会員オリエンテーション",
+    host: "会員歓迎サポート部会",
+    time: "18:30〜19:30",
+    place: "Zoomのみ",
+    fee: "無料",
+    who: "入会して間もない方、入会を考えている方",
+    about: "同友会にどんな活動があるか、どこに行けばいいかを1時間で知る会です。",
+    href: CHIBA_EVENTS,
+  },
+  {
+    id: "toso-1217",
+    date: "2026-12-17",
+    wd: "木",
+    title: "東総支部例会「望年会とゴルフ」",
+    host: "東総支部",
+    time: "ゴルフ 8:00受付／望年会 17:00〜20:00",
+    place: "ゴルフ：キャスコ花葉CLUB／望年会：スパニッシュイタリアン SOLA（成田市）",
+    fee: "望年会 9,000円（ゴルフはプレー費 約10,500円＋会費 2,000円）",
+    who: "会員以外の方、社員の方、他支部の方も歓迎（ゴルフは12/14締切・先着20名）",
+    href: CHIBA_EVENTS,
+  },
+  {
+    id: "choshi-1218",
+    date: "2026-12-18",
+    wd: "金",
+    title: "銚子エリア 同友会を知る会",
+    host: "千葉県中小企業家同友会",
+    time: "18:00〜20:00（終了後に懇親会）",
+    place: "E1（銚子駅前コワーキングスペース）",
+    fee: "無料（懇親会は別途）",
+    who: "銚子市と近隣の中小企業経営者、幹部社員、後継者など",
+    about: "同友会の紹介、経営実践報告「挑戦が生まれ続けるまちを、未来へ」、参加者同士の交流。",
+    href: CHIBA_EVENTS,
+  },
+  {
+    id: "choshi-0122",
+    date: "2027-01-22",
+    wd: "金",
+    title: "銚子エリア 同友会を知る会",
+    host: "千葉県中小企業家同友会",
+    time: "18:00〜20:00（終了後に懇親会）",
+    place: "E1（銚子駅前コワーキングスペース）",
+    fee: "無料（懇親会は別途）",
+    who: "銚子市と近隣の中小企業経営者、幹部社員、後継者など",
+    about: "同友会の紹介、経営実践報告「130年の歴史から描く、運送会社と地域の未来」、グループでの話し合い。",
+    href: CHIBA_EVENTS,
+  },
+  {
+    id: "orientation-0219",
+    date: "2027-02-19",
+    wd: "金",
+    title: "新会員オリエンテーション",
+    host: "会員歓迎サポート部会",
+    time: "18:30〜19:30",
+    place: "Zoomのみ",
+    fee: "無料",
+    who: "入会して間もない方、入会を考えている方",
+    about: "同友会にどんな活動があるか、どこに行けばいいかを1時間で知る会です。",
+    href: CHIBA_EVENTS,
+  },
 ];
 
 /*
@@ -180,7 +276,7 @@ export const POSTS: Post[] = [
     body: "テーマは事業承継。日時・会場・申込みは公式ページに載っています。初めての方も見学できます。",
     by: "見本支部B・事務局",
     media: [img("s04-mic", 900, 1125, "照明の当たったマイク")],
-    link: "https://www.doyu.jp/eventlists",
+    link: CHIBA_EVENTS,
     sample: true,
   },
   {
@@ -254,8 +350,9 @@ export const HERO_LOOP = {
   sample: true,
 };
 
-// 公式窓口（全国の公式サイト）。千葉の窓口・登録リンクは v4 の表記とURLをそのまま使う。
+// 公式窓口。千葉県中小企業家同友会の公式サイトに載っているリンク（2026-12-01確認）。
 export const OFFICIAL = [
-  { href: "https://www.doyu.jp/eventlists", label: "公式の行事一覧", main: true },
+  { href: CHIBA_EVENTS, label: "千葉の行事案内・申込み", main: true },
+  { href: CHIBA_HOME, label: "千葉県中小企業家同友会（公式）", main: false },
   { href: "https://www.doyu.jp/org/links", label: "各地の同友会", main: false },
 ];
