@@ -339,7 +339,9 @@ const SAMPLE_POSTS: Post[] = [
 ];
 
 // 承認済みの投稿（scripts/import-approved-posts.mjs が approved-posts.ts を書き出す）を先に、見本をあとに並べる
-export const POSTS: Post[] = [...APPROVED_POSTS, ...SAMPLE_POSTS];
+// 見本（架空の投稿）は下書きのあいだだけ出す。DRAFT_NOTICE を false にすると、承認済みの投稿だけになる。
+export const SHOW_SAMPLES = DRAFT_NOTICE;
+export const POSTS: Post[] = SHOW_SAMPLES ? [...APPROVED_POSTS, ...SAMPLE_POSTS] : APPROVED_POSTS;
 
 // 投稿フォームの送り先（Google Apps Script のウェブアプリURL）。ビルド時に設定する。空なら送信しない
 export const SHARE_ENDPOINT = process.env.NEXT_PUBLIC_SHARE_ENDPOINT ?? "";

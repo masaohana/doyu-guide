@@ -388,3 +388,20 @@ test("Chiba share form sends only to an Apps Script endpoint and keeps secrets o
   const approved = await readFile(new URL("../app/chiba/approved-posts.ts", import.meta.url), "utf8");
   assert.doesNotMatch(approved, /@[\w-]+\.|(?<![\w-])0\d{1,3}-\d{2,4}-\d{4}(?![\w-])/);
 });
+
+test("Chiba publish mode drops the made-up posts and old one-page links still land", async () => {
+  // 下書きの注意帯を外すと、架空の見本投稿と見本映像は出ない
+  const data = await readFile(new URL("../app/chiba/data.ts", import.meta.url), "utf8");
+  assert.match(data, /export const SHOW_SAMPLES = DRAFT_NOTICE;/);
+  assert.match(data, /POSTS: Post\[\] = SHOW_SAMPLES \? \[\.\.\.APPROVED_POSTS, \.\.\.SAMPLE_POSTS\] : APPROVED_POSTS;/);
+  const detail = await readFile(new URL("../app/chiba/posts/[id]/page.tsx", import.meta.url), "utf8");
+  assert.match(detail, /POSTS\.length \? POSTS\.map/);
+  // 以前の1ページ版の見出しリンクと記事リンクを、新しいページへつなぐ
+  const legacy = await readFile(new URL("../app/chiba/legacy-hash.tsx", import.meta.url), "utf8");
+  for (const id of ["people", "updates", "learning", "visit", "first-questions", "join"]) {
+    assert.match(legacy, new RegExp(`"?${id}"?: "/chiba/`), id);
+  }
+  assert.match(legacy, /\/chiba\/people\/#\$\{id\}/);
+  const top = await (await render("/chiba")).text();
+  for (const target of ["/chiba/people/", "/chiba/first/"]) assert.ok(top.includes(target), target);
+});

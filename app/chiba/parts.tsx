@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { HERO_LOOP, MODES, PAGES, ROUTE, SEATS, type Mode } from "./data";
+import { HERO_LOOP, MODES, PAGES, ROUTE, SEATS, SHOW_SAMPLES, type Mode } from "./data";
 
 const norm = (p: string | null) => (p ?? "/chiba/").replace(/\/?$/, "/");
 
@@ -184,7 +184,8 @@ export function HeroLoop() {
   const still = useReducedMotion();
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
-  const has = Boolean(HERO_LOOP.poster && (HERO_LOOP.webm || HERO_LOOP.mp4));
+  // 見本の映像は下書きのあいだだけ。公開版では許可済みの映像に差し替わるまで枠だけにする
+  const has = Boolean(HERO_LOOP.poster && (HERO_LOOP.webm || HERO_LOOP.mp4)) && (SHOW_SAMPLES || !HERO_LOOP.sample);
 
   useEffect(() => {
     const v = ref.current;
@@ -196,7 +197,7 @@ export function HeroLoop() {
   if (!has) {
     return (
       <div className="loop empty" aria-hidden="true">
-        <span className="tag">映像待ち：例会の様子 6〜8秒・音なし</span>
+        {SHOW_SAMPLES && <span className="tag">映像待ち：例会の様子 6〜8秒・音なし</span>}
       </div>
     );
   }

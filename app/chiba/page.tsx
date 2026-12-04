@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FACTS, PAGES } from "./data";
+import { FACTS, PAGES, POSTS } from "./data";
 import { Arrow, HeroLoop, WordsBand } from "./parts";
 import { ActivityPhotos } from "./activity-photos";
 import { LatestGallery } from "./posts";
+import { LegacyHash } from "./legacy-hash";
 
 export const metadata: Metadata = {
   title: "DOYU! 千葉｜同友会って、どんな会？",
@@ -51,6 +52,7 @@ export default function ChibaTop() {
         </div>
       </section>
 
+      <LegacyHash />
       <WordsBand />
 
       <section className="band" id="activity">
@@ -65,7 +67,7 @@ export default function ChibaTop() {
         </div>
       </section>
 
-      <section className="band" aria-labelledby="latestH">
+      {POSTS.length > 0 && <section className="band" aria-labelledby="latestH">
         <div className="wrap">
           <p className="en">Latest posts（千葉県内のいろんな支部から）</p>
           <h2 className="idxH" id="latestH">
@@ -83,7 +85,7 @@ export default function ChibaTop() {
             </Link>
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="band">
         <div className="wrap">

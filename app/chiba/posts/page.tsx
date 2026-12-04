@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NextStep, PageHead, Arrow } from "../parts";
+import { POSTS, SHOW_SAMPLES } from "../data";
 import { PostsBrowser } from "../posts";
 
 export const metadata: Metadata = {
@@ -26,8 +27,8 @@ export default function PostsPage() {
             <Arrow />
           </Link>
         </div>
-        <PostsBrowser />
-        <p className="note">今は見本の投稿です。支部・地域の名前も見本で、正式な呼び方を確かめてから入れます。</p>
+        {POSTS.length ? <PostsBrowser /> : <p className="sub">まだ載っている投稿はありません。最初の投稿をお待ちしています。</p>}
+        {SHOW_SAMPLES && <p className="note">今は見本の投稿です。支部・地域の名前も見本で、正式な呼び方を確かめてから入れます。</p>}
         <NextStep href="/chiba/events/" en="Events" title="見学できる行事" text="気になる支部の例会を、一度のぞいてみる" />
       </div>
     </section>

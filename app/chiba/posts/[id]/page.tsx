@@ -6,8 +6,10 @@ import { Arrow, NextStep } from "../../parts";
 import { Gallery, MediaStrip, PostMeta } from "../../posts";
 
 export const dynamicParams = false;
+// 静的書き出しは1ページ以上必要。承認済みの投稿がまだ無いときは、案内だけの1ページを書き出す
+const EMPTY_ID = "none";
 export function generateStaticParams() {
-  return POSTS.map((p) => ({ id: p.id }));
+  return POSTS.length ? POSTS.map((p) => ({ id: p.id })) : [{ id: EMPTY_ID }];
 }
 
 type Props = { params: Promise<{ id: string }> };
@@ -15,7 +17,7 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const p = POSTS.find((x) => x.id === id);
-  if (!p) return {};
+  if (!p) return { title: "みんなの投稿｜DOYU! 千葉", robots: { index: false } };
   return {
     title: `${p.title}｜みんなの投稿｜DOYU! 千葉`,
     description: p.body.slice(0, 80),
@@ -31,6 +33,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const { id } = await params;
   const p = POSTS.find((x) => x.id === id);
+  if (!p && id === EMPTY_ID && POSTS.length === 0) {
+    return (
+      <section className="band">
+        <div className="wrap narrow">
+          <p className="sub">まだ載っている投稿はありません。</p>
+          <Link href="/chiba/posts/">みんなの投稿へ戻る</Link>
+        </div>
+      </section>
+    );
+  }
   if (!p) notFound();
   const same = POSTS.filter((x) => x.branch === p.branch && x.id !== p.id).slice(0, 3);
 
