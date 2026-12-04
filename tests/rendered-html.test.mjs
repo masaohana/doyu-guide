@@ -162,7 +162,11 @@ test("shows Chiba learning options, guest questions and four membership steps", 
   assert.match(questions, /href="https:\/\/chiba\.e-doyu\.jp\/s\.event\/"/);
   const steps = html.match(/<ol[^>]*aria-label="入会までの流れ"[\s\S]*?<\/ol>/)?.[0] ?? "";
   assert.equal([...steps.matchAll(/<li\b/g)].length, 4);
-  assert.match(steps, /理事会での承認後/);
+  for (const value of [
+    "tel:0432221031", "https://chiba.doyu.jp/guestionform", "https://chiba.e-doyu.jp/s.event/",
+    "入会申込書", "口座振替依頼書", "15,000円", "6,000円", "18,000円を前納",
+    "理事会での承認後", "事務局から郵送",
+  ]) assert.ok(steps.includes(value), value);
 });
 
 test("renders the detailed guide with progressive learning sections", async () => {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FAQ, STEPS } from "../data";
-import { FIRST_QUESTIONS, JOIN_LINK, JOIN_STEPS, LEARNING_PATHS } from "../first-guide-data";
+import { FIRST_QUESTIONS, JOIN_CONTACT, JOIN_LINK, JOIN_STEPS, LEARNING_PATHS, OFFICE_TEL } from "../first-guide-data";
 import { NextStep, PageHead, Route, TablePlan } from "../parts";
 
 export const metadata: Metadata = {
@@ -68,13 +68,34 @@ export default function FirstPage() {
           </div>
         </div>
         <div id="join">
-          <h2 className="h2s gap">入会を考えている方へ</h2>
+          <h2 className="h2s gap">入会の流れ</h2>
+          <p className="chiba-subject">入会まで、4つのステップ。</p>
           <p className="sub">まずは話を聞くところから。見学や相談だけで入会になるわけではありません。</p>
           <ol className="chiba-steps chiba-join-steps" aria-label="入会までの流れ">
             {JOIN_STEPS.map((s) => (
               <li key={s.title}>
                 <strong>{s.title}</strong>
                 <p>{s.text}</p>
+                {s.contact ? (
+                  <p>
+                    <a className="chiba-text-link" href={OFFICE_TEL.href}>{OFFICE_TEL.label}</a>
+                    <br />
+                    <a className="chiba-text-link" href={JOIN_CONTACT}>公式お問い合わせフォーム</a>
+                  </p>
+                ) : null}
+                {s.link ? <a className="chiba-text-link" href={s.link.href}>{s.link.label}</a> : null}
+                {s.fees ? (
+                  <p>
+                    {s.fees.map((f) => (
+                      <span key={f}>
+                        <strong>{f}</strong>
+                        <br />
+                      </span>
+                    ))}
+                    {s.feeNote}
+                  </p>
+                ) : null}
+                {s.after ? <p>{s.after}</p> : null}
               </li>
             ))}
           </ol>
