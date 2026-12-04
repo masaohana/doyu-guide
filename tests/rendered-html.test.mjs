@@ -106,7 +106,7 @@ test("connects first-time Chiba visitors to stories, events, and membership", as
   const response = await render("/chiba");
   assert.equal(response.status, 200);
   const html = await response.text();
-  for (const section of ["people", "visit", "join"]) {
+  for (const section of ["people", "updates", "activity-photos", "visit", "join"]) {
     assert.ok(html.includes(`href="#${section}"`));
     assert.ok(html.includes(`id="${section}"`));
   }
@@ -122,6 +122,22 @@ test("connects first-time Chiba visitors to stories, events, and membership", as
     assert.ok(html.includes(`href="${url}"`), url);
   }
   assert.match(html, /非公式ガイド/);
+});
+
+test("links to Chiba member stories and e.doyu without embedding social feeds", async () => {
+  const html = await (await render("/chiba")).text();
+  for (const url of [
+    "https://www.facebook.com/chibadoyu/",
+    "https://note.com/doyu_fhunabashi",
+    "https://chiba.doyu.jp/category/news",
+    "https://chibadoyu.com/voice-index.php",
+    "https://www.youtube.com/watch?v=IHaj84kPAvQ",
+    "https://chiba.e-doyu.jp/login.html",
+  ]) {
+    assert.ok(html.includes(`href="${url}"`), url);
+  }
+  assert.doesNotMatch(html, /<(?:iframe|form)\b/i);
+  assert.equal(new Set([...html.matchAll(/<img[^>]*\bsrc="(\/chiba-photos\/[^"]+)"/g)].map((match) => match[1])).size, 8);
 });
 
 test("renders the detailed guide with progressive learning sections", async () => {

@@ -12,9 +12,19 @@ export const metadata: Metadata = {
 
 const official = {
   events: "https://chiba.e-doyu.jp/s.event/",
+  members: "https://chiba.e-doyu.jp/login.html",
   membership: "https://chiba.doyu.jp/nyukai",
   contact: "https://chiba.doyu.jp/guestionform",
 };
+
+const activitySources = [
+  { channel: "Facebook", title: "千葉同友会の発信", description: "千葉同友会の公式サイトが案内しているFacebookページです。閲覧時にログインを求められる場合があります。", url: "https://www.facebook.com/chibadoyu/", label: "Facebookのページを開く" },
+  { channel: "note · 船橋支部", title: "経営者の話を読む", description: "船橋支部の取材で、会員がどんなきっかけで事業を始め、何を大切にしているかが見えてきます。", url: "https://note.com/doyu_fhunabashi", label: "船橋支部のnoteを読む" },
+  { channel: "千葉同友会公式サイト", title: "支部や委員会の活動を追う", description: "例会報告や千葉同友会からのお知らせを、公式サイトの新着一覧で確認できます。", url: "https://chiba.doyu.jp/category/news", label: "公式の新着一覧を開く" },
+  { channel: "千葉同友会公式サイト", title: "会員企業の現場をのぞく", description: "地域で事業を育てる経営者に、どんな工夫を重ねてきたかを聞いた訪問記です。", url: "https://chiba.doyu.jp/category/visits", label: "企業訪問記を読む" },
+  { channel: "千葉同友会公式サイト", title: "入会した人の声を読む", description: "入会のきっかけや、グループ討論を通じて学んだこと、会社に持ち帰った変化を紹介しています。", url: "https://chibadoyu.com/voice-index.php", label: "会員の声を読む" },
+  { channel: "YouTube", title: "初めての方向けの動画", description: "例会や入会に興味がある方、新しく会員になった方向けの千葉同友会の紹介です。", url: "https://www.youtube.com/watch?v=IHaj84kPAvQ", label: "公式の入会案内動画を見る" },
+];
 
 const stories = [
   {
@@ -46,6 +56,7 @@ export default function ChibaPage() {
         </Link>
         <nav className="desktop-nav" aria-label="千葉の同友会ガイド">
           <a href="#people">人と取り組み</a>
+          <a href="#updates">活動を追う</a>
           <a href="#visit">初めての例会</a>
           <a href="#join">入会を考える</a>
         </nav>
@@ -64,6 +75,7 @@ export default function ChibaPage() {
           <div className="chiba-actions">
             <a className="primary-button" href="#visit">例会に行ってみる</a>
             <a className="chiba-text-link" href="#people">人と取り組みを読む</a>
+            <a className="chiba-text-link" href="#activity-photos">活動写真を見る</a>
           </div>
         </div>
         {approvedStoryPhotos.some((photo) => photo.featured) ? <FeaturedStoryPhotos /> : <aside className="chiba-feature">
@@ -89,9 +101,28 @@ export default function ChibaPage() {
         </div>
         <BranchStories eventsUrl={official.events} />
         <div className="chiba-actions">
-          <a className="chiba-text-link" href="https://chiba.doyu.jp/category/visits">千葉同友会の企業訪問記を読む</a>
-          <a className="chiba-text-link" href="https://chibadoyu.com/voice-index.php">千葉同友会の会員の声を読む</a>
+          <a className="chiba-text-link" href="#updates">会員の記事や支部の発信をもっと見る</a>
         </div>
+      </section>
+
+      <section className="chiba-section section-shell" id="updates" aria-labelledby="updates-title">
+        <p className="chiba-kicker">写真・動画・SNS・活動記録</p>
+        <h2 id="updates-title">千葉の活動を、もっとのぞく。</h2>
+        <p>例会の雰囲気を写真で見たり、気になった経営者の話を読んだり。ここから支部や千葉同友会の発信へ進めます。</p>
+        <div className="chiba-actions chiba-updates-actions">
+          <a className="primary-button" href="#activity-photos">活動写真を見る</a>
+          <a className="chiba-text-link" href={official.events}>e.doyuで公開行事を見る</a>
+        </div>
+        <ul className="chiba-stories chiba-source-grid">
+          {activitySources.map((source) => (
+            <li className="chiba-story" key={source.url}>
+              <p className="chiba-kicker">{source.channel}</p>
+              <h3>{source.title}</h3>
+              <p>{source.description}</p>
+              <a className="chiba-text-link" href={source.url}>{source.label}</a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="chiba-section chiba-visit section-shell" id="visit">
@@ -128,6 +159,7 @@ export default function ChibaPage() {
       <footer>
         <Link className="logo footer-logo" href="/">DOYU<span>!</span></Link>
         <p>このページは、公開情報をもとにまとめた非公式ガイドです。</p>
+        <a href={official.members}>会員の方：e.doyuにログイン</a>
         <a href="#top">ページの先頭へ</a>
       </footer>
     </main>

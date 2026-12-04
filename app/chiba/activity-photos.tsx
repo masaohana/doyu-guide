@@ -5,7 +5,7 @@ export function ActivityPhotos() {
   if (approvedActivityPhotos.length === 0) return null;
 
   return (
-    <div className="chiba-activity-photos">
+    <div className="chiba-activity-photos" id="activity-photos">
       <h3 className="chiba-visit-heading">写真で見る、同友会の活動</h3>
       <ul className="chiba-activity-grid">
         {approvedActivityPhotos.map((photo) => (
