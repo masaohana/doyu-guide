@@ -83,7 +83,7 @@ export default function PeoplePage() {
           ))}
         </div>
         <ActivityPhotos />
-        <p className="note">このページは、公開情報をもとにまとめた非公式ガイドです。写真は掲載の許可と出典を確かめたものだけを載せています。</p>
+        <p className="note">このページは、公開情報をもとにまとめた非公式ガイドです。写真は、撮影した方と写っている方の了承を一人ずつ確かめたものだけを載せます。</p>
       </div>
     </section>
   );

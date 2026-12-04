@@ -405,3 +405,14 @@ test("Chiba publish mode drops the made-up posts and old one-page links still la
   const top = await (await render("/chiba")).text();
   for (const target of ["/chiba/people/", "/chiba/first/"]) assert.ok(top.includes(target), target);
 });
+
+test("Chiba photos without one-by-one consent are marked in the draft and left out when published", async () => {
+  // 事務局の返事（2026-12-04）：写真は撮影した方・写っている方に一人ずつ了承を得てから
+  const photos = await readFile(new URL("../app/chiba/story-photos.ts", import.meta.url), "utf8");
+  assert.match(photos, /shownStoryPhotos = approvedStoryPhotos\.filter\(\(photo\) => SHOW_SAMPLES \|\| consentConfirmed\(photo\)\)/);
+  assert.match(photos, /shownActivityPhotos = approvedActivityPhotos\.filter\(\(photo\) => SHOW_SAMPLES \|\| consentConfirmed\(photo\)\)/);
+  const pending = [...photos.matchAll(/src: "(\/chiba-photos\/[^"]+)"/g)].length - [...photos.matchAll(/consentConfirmedOn: "/g)].length;
+  const people = await (await render("/chiba/people")).text();
+  assert.equal([...people.matchAll(/<span class="tag">掲載の了承：未確認（下書きのみ）<\/span>/g)].length, pending);
+  assert.doesNotMatch(people, /掲載の許可と出典を確かめたもの/);
+});
