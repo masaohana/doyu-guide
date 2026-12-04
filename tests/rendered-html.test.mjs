@@ -140,6 +140,20 @@ test("links to Chiba member stories and e.doyu without embedding social feeds", 
   assert.equal(new Set([...html.matchAll(/<img[^>]*\bsrc="(\/chiba-photos\/[^"]+)"/g)].map((match) => match[1])).size, 8);
 });
 
+test("shows Chiba learning options, guest questions and four membership steps", async () => {
+  const html = await (await render("/chiba")).text();
+  assert.match(html, /id="learning"/);
+  assert.match(html, /href="https:\/\/chiba\.doyu\.jp\/managementguidelines"/);
+  assert.match(html, /href="https:\/\/chiba\.doyu\.jp\/kyouiku"/);
+  assert.match(html, /href="#first-questions"/);
+  const questions = html.match(/<section[^>]*id="first-questions"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.equal([...questions.matchAll(/<details\b/g)].length, 4);
+  assert.match(questions, /href="https:\/\/chiba\.e-doyu\.jp\/s\.event\/"/);
+  const steps = html.match(/<ol[^>]*aria-label="入会までの流れ"[\s\S]*?<\/ol>/)?.[0] ?? "";
+  assert.equal([...steps.matchAll(/<li\b/g)].length, 4);
+  assert.match(steps, /理事会での承認後/);
+});
+
 test("renders the detailed guide with progressive learning sections", async () => {
   const response = await render("/guide");
   assert.equal(response.status, 200);

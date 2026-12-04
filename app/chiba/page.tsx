@@ -15,7 +15,21 @@ const official = {
   members: "https://chiba.e-doyu.jp/login.html",
   membership: "https://chiba.doyu.jp/nyukai",
   contact: "https://chiba.doyu.jp/guestionform",
+  introduction: "https://chibadoyu.com/index.php",
 };
+
+const learningPaths = [
+  { question: "会社の方向性を、社員と共有したい", title: "経営指針をつくる", description: "何のために会社を続けるのか。理念や将来像を、自社の言葉にしていく学びがあります。", url: "https://chiba.doyu.jp/managementguidelines", label: "経営指針づくりの案内を見る" },
+  { question: "社員が育つ仕組みを考えたい", title: "社員教育を学ぶ", description: "自社だけでは用意しにくい学びを、ほかの企業と一緒に。千葉同友会には、社員が参加できる合同研修などがあります。", url: "https://chiba.doyu.jp/kyouiku", label: "社員教育の活動を見る" },
+  { question: "経営の悩みを話せる相手がほしい", title: "例会で話してみる", description: "仕事の進め方や社員との関係など、経営者が実際に悩んだことを聞き、自社ならどうするかを話し合います。", url: "#visit", label: "はじめての例会を見る" },
+];
+
+const firstVisitQuestions = [
+  { question: "入会を決めていなくても、参加できますか？", answer: "はい。ゲストとして参加できる例会があります。日程やテーマだけでなく、参加条件や費用、受付状況を各行事の案内で確認してください。", url: official.events, label: "公開行事を確認する" },
+  { question: "会員に知り合いがいなくても大丈夫？", answer: "まずは事務局に相談できます。どの支部が合いそうか、紹介者がいない場合にどう進めるかも相談できます。", url: official.contact, label: "事務局に相談する" },
+  { question: "入会したら、毎回出ないといけませんか？", answer: "すべての例会への出席は必須ではありません。仕事の都合や、自社で考えているテーマに合わせて参加する回を選べます。", url: official.introduction, label: "公式サイトの案内を見る" },
+  { question: "社員と一緒に参加できますか？", answer: "社員が参加できる勉強会や研修もあります。対象は行事によって異なるので、参加したい回の案内を確認するか、事務局にお尋ねください。", url: official.contact, label: "事務局に参加条件を聞く" },
+];
 
 const activitySources = [
   { channel: "Facebook", title: "千葉同友会の発信", description: "千葉同友会の公式サイトが案内しているFacebookページです。閲覧時にログインを求められる場合があります。", url: "https://www.facebook.com/chibadoyu/", label: "Facebookのページを開く" },
@@ -76,6 +90,7 @@ export default function ChibaPage() {
             <a className="primary-button" href="#visit">例会に行ってみる</a>
             <a className="chiba-text-link" href="#people">人と取り組みを読む</a>
             <a className="chiba-text-link" href="#activity-photos">活動写真を見る</a>
+            <a className="chiba-text-link" href="#first-questions">初めての方のQ&A</a>
           </div>
         </div>
         {approvedStoryPhotos.some((photo) => photo.featured) ? <FeaturedStoryPhotos /> : <aside className="chiba-feature">
@@ -84,6 +99,21 @@ export default function ChibaPage() {
           <p>例会に加え、高校生との交流や会員企業の視察にも取り組む安房支部。地域で何をしているか、支部長インタビューから見えてきます。</p>
           <a className="chiba-text-link" href={stories[0].url}>中同協の記事を読む</a>
         </aside>}
+      </section>
+
+      <section className="chiba-section section-shell" id="learning" aria-labelledby="learning-title">
+        <p className="chiba-kicker">同友会で、何ができる？</p>
+        <h2 id="learning-title">今の経営の悩みから、選んでみる。</h2>
+        <ul className="chiba-stories chiba-source-grid chiba-learning-grid">
+          {learningPaths.map((path) => (
+            <li className="chiba-story" key={path.title}>
+              <p className="chiba-kicker">{path.question}</p>
+              <h3>{path.title}</h3>
+              <p>{path.description}</p>
+              <a className="chiba-text-link" href={path.url}>{path.label}</a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="chiba-section section-shell" id="people">
@@ -128,6 +158,10 @@ export default function ChibaPage() {
       <section className="chiba-section chiba-visit section-shell" id="visit">
         <h2>はじめてなら、例会から。</h2>
         <p>千葉の同友会では、会員になる前にゲストとして例会を体験できます。行事ごとにテーマや参加条件が異なるので、気になる回の案内を確認しましょう。</p>
+        <div className="chiba-actions">
+          <a className="primary-button" href={official.events}>公開行事の日程・参加条件を見る</a>
+          <a className="chiba-text-link" href={official.contact}>事務局に参加や支部選びを相談する</a>
+        </div>
         <ol className="chiba-steps">
           <li><strong>経営の実体験を聴く</strong><p>会員が経営の中で迷ったこと、試したことを話します。</p></li>
           <li><strong>少人数で話す</strong><p>グループ討論がある回では、報告をきっかけに自分ならどうするかを話し合います。</p></li>
@@ -141,24 +175,40 @@ export default function ChibaPage() {
         <ActivityPhotos />
         <h3 className="chiba-visit-heading">見学・支部選びの相談</h3>
         <p>行事案内で、気になるテーマや日程を探せます。会場・費用・ゲスト参加条件・受付状況は各行事の詳細をご確認ください。どの支部から始めるか迷ったら、事務局に相談できます。</p>
-        <div className="chiba-actions">
-          <a className="primary-button" href={official.events}>公開行事の日程・参加条件を見る</a>
-          <a className="chiba-text-link" href={official.contact}>事務局に参加や支部選びを相談する</a>
+      </section>
+
+      <section className="chiba-section section-shell" id="first-questions" aria-labelledby="first-questions-title">
+        <p className="chiba-kicker">一歩目の不安に</p>
+        <h2 id="first-questions-title">初めての方のQ&A</h2>
+        <div className="chiba-first-questions">
+          {firstVisitQuestions.map((item) => (
+            <details key={item.question}>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+              <a className="chiba-text-link" href={item.url}>{item.label}</a>
+            </details>
+          ))}
         </div>
       </section>
 
       <section className="chiba-section chiba-join section-shell" id="join">
         <h2>入会を考えている方へ</h2>
-        <p>活動を続けてみたいと思ったら、公式案内で入会資格・費用・手続きを確認できます。所属する支部や紹介について分からないことは、事務局に相談できます。</p>
+        <p>まずは話を聞くところから。見学や相談だけで入会になるわけではありません。</p>
+        <ol className="chiba-steps chiba-join-steps" aria-label="入会までの流れ">
+          <li><strong>事務局に相談する</strong><p>活動内容や、地域・関心に合いそうな支部を聞いてみます。</p></li>
+          <li><strong>説明を聞く・例会を体験する</strong><p>会の説明を受けたり、ゲスト参加できる回の雰囲気を見たりします。</p></li>
+          <li><strong>続けたいと思ったら申し込む</strong><p>所属する支部を決め、必要書類を事務局へ提出します。</p></li>
+          <li><strong>承認後に会員になる</strong><p>理事会での承認後、正式に入会となります。</p></li>
+        </ol>
         <div className="chiba-actions">
-          <a className="primary-button dark-button" href={official.membership}>公式の入会案内を見る</a>
+          <a className="primary-button dark-button" href={official.membership}>公式の入会資格・費用・手続きを見る</a>
           <Link className="chiba-text-link" href="/guide">同友会の理念を詳しく読む</Link>
         </div>
       </section>
 
       <footer>
         <Link className="logo footer-logo" href="/">DOYU<span>!</span></Link>
-        <p>このページは、公開情報をもとにまとめた非公式ガイドです。</p>
+        <p>このページは、<a href={official.introduction}>千葉同友会の公式案内</a>などの公開情報をもとにまとめた非公式ガイドです。</p>
         <a href={official.members}>会員の方：e.doyuにログイン</a>
         <a href="#top">ページの先頭へ</a>
       </footer>

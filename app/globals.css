@@ -3563,6 +3563,33 @@ footer {
   padding-top: .8rem;
 }
 
+.chiba-learning-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.chiba-join-steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.chiba-first-questions details {
+  border-block-start: 2px solid var(--ink);
+  padding-block: .85rem;
+}
+
+.chiba-first-questions details:last-child {
+  border-block-end: 2px solid var(--ink);
+}
+
+.chiba-first-questions summary {
+  cursor: pointer;
+  font-weight: 850;
+  padding-block: .25rem;
+}
+
+.chiba-first-questions p {
+  margin-block: .4rem;
+}
+
 .chiba-actions {
   display: flex;
   align-items: center;
