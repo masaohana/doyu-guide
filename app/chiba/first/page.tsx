@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FAQ, STEPS } from "../data";
+import { FIRST_QUESTIONS, JOIN_LINK, JOIN_STEPS, LEARNING_PATHS } from "../first-guide-data";
 import { NextStep, PageHead, Route, TablePlan } from "../parts";
 
 export const metadata: Metadata = {
@@ -20,12 +21,27 @@ export default function FirstPage() {
           title="初めての方へ"
           intro="入会を決める前に、まず例会の空気を見てみるのがいちばんの近道です。"
         />
-        <div className="split">
+        <div className="split" id="flow">
           <div>
             <h2 className="h2s">例会の流れ</h2>
             <p className="sub">例会は「聞く・話す・持ち帰る」の3つでできています。下の図の席に触れたり、流れを切り替えたりしてみてください。</p>
           </div>
           <TablePlan />
+        </div>
+        <div id="learning">
+          <h2 className="h2s gap">今の経営の悩みから、選んでみる</h2>
+          <ul className="chiba-stories chiba-source-grid chiba-learning-grid">
+            {LEARNING_PATHS.map((p) => (
+              <li className="chiba-story" key={p.title}>
+                <p className="chiba-kicker">{p.question}</p>
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+                <a className="chiba-text-link" href={p.url}>
+                  {p.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <h2 className="h2s gap">見学までの3ステップ</h2>
         <ol className="cb-steps">
@@ -37,6 +53,37 @@ export default function FirstPage() {
             </li>
           ))}
         </ol>
+        <div id="first-questions">
+          <h2 className="h2s gap">初めての方のQ&amp;A</h2>
+          <div className="chiba-first-questions">
+            {FIRST_QUESTIONS.map((q) => (
+              <details key={q.question}>
+                <summary>{q.question}</summary>
+                <p>{q.answer}</p>
+                <a className="chiba-text-link" href={q.url}>
+                  {q.label}
+                </a>
+              </details>
+            ))}
+          </div>
+        </div>
+        <div id="join">
+          <h2 className="h2s gap">入会を考えている方へ</h2>
+          <p className="sub">まずは話を聞くところから。見学や相談だけで入会になるわけではありません。</p>
+          <ol className="chiba-steps chiba-join-steps" aria-label="入会までの流れ">
+            {JOIN_STEPS.map((s) => (
+              <li key={s.title}>
+                <strong>{s.title}</strong>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="chiba-actions">
+            <a className="primary-button dark-button" href={JOIN_LINK}>
+              公式の入会資格・費用・手続きを見る
+            </a>
+          </div>
+        </div>
         <p className="more">
           <Link href="/chiba/faq/">よくある質問（{FAQ.length}件）を見る</Link>
         </p>
