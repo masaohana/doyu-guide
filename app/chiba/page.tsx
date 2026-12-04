@@ -192,13 +192,35 @@ export default function ChibaPage() {
       </section>
 
       <section className="chiba-section chiba-join section-shell" id="join">
-        <h2>入会を考えている方へ</h2>
+        <h2>入会の流れ</h2>
+        <p className="chiba-subject">入会まで、4つのステップ。</p>
         <p>まずは話を聞くところから。見学や相談だけで入会になるわけではありません。</p>
         <ol className="chiba-steps chiba-join-steps" aria-label="入会までの流れ">
-          <li><strong>事務局に相談する</strong><p>活動内容や、地域・関心に合いそうな支部を聞いてみます。</p></li>
-          <li><strong>説明を聞く・例会を体験する</strong><p>会の説明を受けたり、ゲスト参加できる回の雰囲気を見たりします。</p></li>
-          <li><strong>続けたいと思ったら申し込む</strong><p>所属する支部を決め、必要書類を事務局へ提出します。</p></li>
-          <li><strong>承認後に会員になる</strong><p>理事会での承認後、正式に入会となります。</p></li>
+          <li>
+            <strong>お問い合わせ</strong>
+            <p>まずは千葉同友会の事務局へ。電話でも、公式フォームでも相談できます。</p>
+            <p><a className="chiba-text-link" href="tel:0432221031">043-222-1031</a><br />
+              <a className="chiba-text-link" href={official.contact}>公式お問い合わせフォーム</a></p>
+          </li>
+          <li>
+            <strong>説明・体験</strong>
+            <p>事務局の担当者から説明を聞くか、例会にゲストとして参加して、会の雰囲気を確かめます。</p>
+            <a className="chiba-text-link" href={official.events}>ゲスト参加できる行事を探す</a>
+          </li>
+          <li>
+            <strong>入会申し込み</strong>
+            <p>所属する支部を決め、入会申込書と口座振替依頼書を事務局に提出します。</p>
+            <p>
+              <strong>入会金：15,000円</strong><br />
+              <strong>月会費：6,000円</strong><br />
+              会費は3か月ごとに18,000円を前納
+            </p>
+          </li>
+          <li>
+            <strong>入会完了</strong>
+            <p>理事会での承認後、正式会員になります。入会に関する資料は事務局から郵送されます。</p>
+            <p>案内が届いたら、関心のある行事から参加してみましょう。</p>
+          </li>
         </ol>
         <div className="chiba-actions">
           <a className="primary-button dark-button" href={official.membership}>公式の入会資格・費用・手続きを見る</a>
