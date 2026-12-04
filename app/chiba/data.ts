@@ -365,4 +365,5 @@ export const OFFICIAL = [
   { href: "https://chiba.doyu.jp/guestionform", label: "参加や支部選びの相談（事務局）", main: false },
   { href: CHIBA_HOME, label: "千葉県中小企業家同友会（公式）", main: false },
   { href: "https://www.doyu.jp/org/links", label: "各地の同友会", main: false },
+  { href: "https://chiba.e-doyu.jp/login.html", label: "会員の方：e.doyuにログイン", main: false },
 ];

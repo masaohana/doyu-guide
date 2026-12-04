@@ -114,6 +114,10 @@ test("connects first-time Chiba visitors to stories, events, and membership", as
   }));
   const html = pages.join("\n");
   assert.ok(pages[0].includes('id="people"'));
+  for (const section of ["updates", "activity-photos"]) {
+    assert.ok(pages[0].includes(`href="#${section}"`), section);
+    assert.ok(pages[0].includes(`id="${section}"`), section);
+  }
   for (const url of [
     "https://www.doyu.jp/topics/topics-44799",
     "https://www.doyu.jp/topics/20220509-131134",
@@ -126,6 +130,24 @@ test("connects first-time Chiba visitors to stories, events, and membership", as
     assert.ok(html.includes(`href="${url}"`), url);
   }
   assert.match(html, /非公式ガイド/);
+});
+
+test("links to Chiba member stories and e.doyu without embedding social feeds", async () => {
+  // 発信先と活動写真は「人と取り組み」、e.doyuのログインは公式窓口のページに載せる
+  const people = await (await render("/chiba/people")).text();
+  const html = people + (await (await render("/chiba/official")).text());
+  for (const url of [
+    "https://www.facebook.com/chibadoyu/",
+    "https://note.com/doyu_fhunabashi",
+    "https://chiba.doyu.jp/category/news",
+    "https://chibadoyu.com/voice-index.php",
+    "https://www.youtube.com/watch?v=IHaj84kPAvQ",
+    "https://chiba.e-doyu.jp/login.html",
+  ]) {
+    assert.ok(html.includes(`href="${url}"`), url);
+  }
+  assert.doesNotMatch(html, /<(?:iframe|form)\b/i);
+  assert.equal(new Set([...people.matchAll(/<img[^>]*\bsrc="(\/chiba-photos\/[^"]+)"/g)].map((match) => match[1])).size, 8);
 });
 
 test("renders the detailed guide with progressive learning sections", async () => {

@@ -3343,6 +3343,22 @@ footer {
   scroll-margin-top: 7rem;
 }
 
+.chiba-source-grid {
+  margin-top: 1.5rem;
+}
+
+.chiba-source-grid .chiba-story {
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+.chiba-source-grid .chiba-story h3 {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+}
+
+#activity-photos {
+  scroll-margin-top: 7rem;
+}
+
 .chiba-stories,
 .chiba-steps {
   display: grid;
