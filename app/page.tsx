@@ -103,6 +103,7 @@ export default function Home() {
           <a href="#purpose">3つの目的</a>
           <a href="#activity">活動</a>
           <Link href="/guide">深掘りガイド</Link>
+          <Link href="/chiba">千葉で参加する</Link>
           <a href="#faq">よくある疑問</a>
         </nav>
         <Link
@@ -137,10 +138,7 @@ export default function Home() {
             <a className="primary-button" href="#about">
               まず、30秒で知る <span aria-hidden="true">↓</span>
             </a>
-            <p>
-              <strong>Scroll</strong>
-              <span aria-hidden="true">くるっと見てみよう ↘</span>
-            </p>
+            <Link className="chiba-text-link" href="/chiba">千葉で参加する</Link>
           </div>
         </div>
 
@@ -466,8 +464,11 @@ export default function Home() {
           同友会の空気は、そこから見えてきます。
         </p>
         <div className="next-actions">
+          <Link className="primary-button dark-button" href="/chiba">
+            千葉の人と例会を知る
+          </Link>
           <a
-            className="primary-button dark-button"
+            className="text-link"
             href="https://www.doyu.jp/org/links"
             target="_blank"
             rel="noreferrer"

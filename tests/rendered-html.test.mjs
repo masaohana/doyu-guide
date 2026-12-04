@@ -99,6 +99,31 @@ test("keeps official external links safe and explicit", async () => {
   assert.match(html, /非公式な入門ページ/);
 });
 
+test("connects first-time Chiba visitors to stories, events, and membership", async () => {
+  const home = await (await render()).text();
+  assert.match(home, /href="\/chiba\/?">千葉で参加する/);
+
+  const response = await render("/chiba");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  for (const section of ["people", "visit", "join"]) {
+    assert.ok(html.includes(`href="#${section}"`));
+    assert.ok(html.includes(`id="${section}"`));
+  }
+  for (const url of [
+    "https://www.doyu.jp/topics/topics-44799",
+    "https://www.doyu.jp/topics/20220509-131134",
+    "https://chiba.doyu.jp/reikai",
+    "https://chiba.e-doyu.jp/s.event/",
+    "https://chiba.doyu.jp/nyukai",
+    "https://chiba.doyu.jp/guestionform",
+    "https://chiba.doyu.jp/category/visits",
+  ]) {
+    assert.ok(html.includes(`href="${url}"`), url);
+  }
+  assert.match(html, /非公式ガイド/);
+});
+
 test("renders the detailed guide with progressive learning sections", async () => {
   const response = await render("/guide");
   assert.equal(response.status, 200);
