@@ -1,3 +1,5 @@
+import { SHOW_SAMPLES } from "./data";
+
 type StoryPhoto = {
   storyId: string;
   src: `/chiba-photos/${string}`;
@@ -9,9 +11,16 @@ type StoryPhoto = {
   allowCrop?: boolean;
   position?: string;
   featured?: boolean;
+  // 撮影した方と写っている方の全員から、このサイトへの掲載の了承を得た日。未記入は「未確認」。
+  consentConfirmedOn?: `${number}-${number}-${number}`;
 };
 
 // Add a photo only after permission for this site's use, crop and credit is recorded.
+// 千葉同友会事務局の返事（2026-12-04 メール）：写真は事務局からまとめて許可できない。
+// 撮影した方・写っている方に一人ずつ確認し、了承を得たうえでなら使ってよい。埋め込み表示は方法によって別確認が要る。
+// 例会・グループ討論の写真は事務局からは出ない。船橋支部noteの写真は支部役員に個別に確認する。
+// いま並んでいる写真は、どれも一人ずつの了承がまだ確認できていない（consentConfirmedOn なし）。
+// 下書き（SHOW_SAMPLES）では「掲載の了承：未確認」の札を付けて出し、公開版では了承済みのものだけを出す。
 const brochure = (page: number) =>
   `千葉県中小企業家同友会『月刊 経営革新』2026年10月号（通巻567号） ${page}頁`;
 
@@ -35,7 +44,7 @@ export const approvedStoryPhotos: readonly StoryPhoto[] = [
   },
 ];
 
-type ActivityPhoto = Pick<StoryPhoto, "src" | "label" | "alt" | "credit" | "sourceUrl" | "allowCrop"> & {
+type ActivityPhoto = Pick<StoryPhoto, "src" | "label" | "alt" | "credit" | "sourceUrl" | "allowCrop" | "consentConfirmedOn"> & {
   description: string;
 };
 
@@ -86,6 +95,16 @@ export const approvedActivityPhotos: readonly ActivityPhoto[] = [
   },
 ];
 
+export function consentConfirmed(photo: { consentConfirmedOn?: string }) {
+  return Boolean(photo.consentConfirmedOn);
+}
+
+export const CONSENT_PENDING_LABEL = "掲載の了承：未確認（下書きのみ）";
+
+// 公開版では、一人ずつの了承を確かめた写真だけ
+export const shownStoryPhotos = approvedStoryPhotos.filter((photo) => SHOW_SAMPLES || consentConfirmed(photo));
+export const shownActivityPhotos = approvedActivityPhotos.filter((photo) => SHOW_SAMPLES || consentConfirmed(photo));
+
 export function storyPhotoById(storyId: string) {
-  return approvedStoryPhotos.find((photo) => photo.storyId === storyId);
+  return shownStoryPhotos.find((photo) => photo.storyId === storyId);
 }

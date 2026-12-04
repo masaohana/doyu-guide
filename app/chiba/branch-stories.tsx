@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { branchStories } from "./branch-stories-data";
-import { approvedStoryPhotos, storyPhotoById } from "./story-photos";
+import { CONSENT_PENDING_LABEL, consentConfirmed, shownStoryPhotos, storyPhotoById } from "./story-photos";
 import Image from "next/image";
 
 const branches = Array.from(new Set(branchStories.map((story) => story.branch)));
@@ -42,7 +42,7 @@ export function BranchStories({ eventsUrl }: { eventsUrl: string }) {
           <strong>{branch}支部に興味を持ったら</strong>
           <span>公式の行事一覧で「{branch}支部」と書かれた回を探せます。</span>
           <a className="chiba-text-link" href={eventsUrl}>公式の行事一覧を開く</a>
-          <a className="chiba-text-link" href="#visit">初参加の流れを見る</a>
+          <a className="chiba-text-link" href="/chiba/first/">初参加の流れを見る</a>
         </p>
       )}
       {groups.map(({ key, label }) => {
@@ -68,6 +68,7 @@ export function BranchStories({ eventsUrl }: { eventsUrl: string }) {
                       />
                     </div>
                     <figcaption>
+                      {!consentConfirmed(photo) && <span className="tag">{CONSENT_PENDING_LABEL}</span>}
                       {photo.takenOn && <>撮影日 <time dateTime={photo.takenOn}>{photo.takenOn}</time> · </>}
                       {photo.label}
                       <small>{photo.credit}</small>
@@ -101,7 +102,7 @@ export function BranchStories({ eventsUrl }: { eventsUrl: string }) {
 }
 
 export function FeaturedStoryPhotos() {
-  const featured = approvedStoryPhotos.filter((photo) => photo.featured).slice(0, 3);
+  const featured = shownStoryPhotos.filter((photo) => photo.featured).slice(0, 3);
   if (featured.length === 0) return null;
 
   return (

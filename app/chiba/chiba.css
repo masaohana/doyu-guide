@@ -1,0 +1,336 @@
+.chiba{color-scheme:light dark;--bg:light-dark(#ebeae5,#121211);--card:light-dark(#f8f7f3,#1b1b19);--ink:light-dark(#141414,#efeee9);--sub:light-dark(#5b5c5a,#a5a6a2);--hair:light-dark(#14141424,#ffffff24);--acc:light-dark(#f2c200,#ffd84a);--accInk:#141414;--inv:light-dark(#141414,#efeee9);--invInk:light-dark(#f8f7f3,#121211)}
+.chiba,.chiba *{box-sizing:border-box;min-width:0}
+.chiba{background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;font-weight:500;overflow-x:clip;margin:0;-webkit-font-smoothing:antialiased}
+.chiba h1,.chiba h2,.chiba h3{font-weight:700;line-height:1.25;letter-spacing:-.02em;margin:0}
+.chiba a{color:inherit}
+.chiba .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chiba .band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.chiba .wrap{max-width:1160px;margin-inline:auto}
+.chiba .en{font-family:"Inter Tight",sans-serif;font-weight:500;font-size:13px;letter-spacing:.04em;color:var(--sub);margin:0}
+.chiba :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.chiba .head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px,env(safe-area-inset-right,0px)) 14px max(5vw,16px,env(safe-area-inset-left,0px))}
+.chiba .mark{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none}
+.chiba .mark i{font-style:normal;color:var(--acc)}
+.chiba .mark span{font-weight:300;margin-left:8px;color:var(--sub)}
+.chiba .head nav{display:flex;gap:6px;font-size:14px}
+.chiba .head nav a{text-decoration:none;padding:8px 14px;border-radius:99px;border:1px solid var(--hair);background:var(--card)}
+.chiba .head nav a:hover{border-color:var(--ink)}
+@media(max-width:520px){
+  .chiba .head nav a.wide{display:none}
+}
+.chiba .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-height:58px;padding:0 8px 0 26px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--inv);transition:background .25s,color .25s}
+.chiba .btn.main{background:var(--inv);color:var(--invInk)}
+.chiba .btn.line{background:transparent;color:var(--ink)}
+.chiba .btn.line:hover{background:var(--card)}
+.chiba .go{position:relative;display:inline-block;width:42px;height:42px;border-radius:50%;background:var(--acc);color:var(--accInk);overflow:hidden;flex:none}
+.chiba .btn.line .go{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.chiba .go b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:20px;transition:transform .4s cubic-bezier(.6,0,.2,1)}
+.chiba .go b+b{transform:translateX(-120%)}
+.chiba a:hover .go b:first-child{transform:translateX(120%)}
+.chiba a:hover .go b+b{transform:none}
+.chiba .go.out b+b{transform:translate(-120%,120%)}
+.chiba a:hover .go.out b:first-child{transform:translate(120%,-120%)}
+.chiba a:hover .go.out b+b{transform:none}
+.chiba .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chiba .cta .btn{flex:1 1 260px}
+.chiba .cb-hero{padding-top:clamp(28px,5vw,64px)}
+.chiba .heroGrid{display:grid;gap:36px}
+@media(min-width:920px){
+  .chiba .heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:end}
+}
+.chiba h1{font-size:clamp(38px,10vw,68px);line-height:1.14;margin-top:10px}
+.chiba .lead{font-size:17px;color:var(--sub);margin:18px 0 0;max-width:28em}
+.chiba .facts{margin:26px 0 0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.chiba .facts li{display:grid;grid-template-columns:2.2em 5.6em minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.6;align-items:baseline}
+.chiba .facts .no{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:13px;color:var(--sub)}
+.chiba .plan{background:var(--card);border-radius:24px;padding:18px 18px 16px}
+.chiba .planHead{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px}
+.chiba .planHead .en{font-style:italic;font-weight:300}
+.chiba .fig{position:relative;aspect-ratio:1/0.86}
+.chiba .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chiba .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border:0;margin:12px 0 0;padding:4px;background:var(--bg);border-radius:99px}
+.chiba .tabs legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.chiba .tabs label{position:relative;display:grid;place-items:center;min-height:46px;border-radius:99px;font-weight:700;font-size:15px;color:var(--sub);cursor:pointer;transition:background .3s,color .3s}
+.chiba .tabs input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.chiba .tabs label:has(input:checked){background:var(--inv);color:var(--invInk)}
+.chiba .tabs label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.chiba .cap{margin:10px 4px 0;font-size:14px;line-height:1.7;min-height:3.4em;color:var(--sub)}
+.chiba .cap b{color:var(--ink)}
+.chiba .ln{stroke:var(--ink);fill:none;stroke-width:1.4}
+.chiba .hl{stroke:var(--acc);fill:none;stroke-width:3;stroke-linecap:round}
+.chiba .g{opacity:0;transition:opacity .45s}
+.chiba [data-mode=listen] .listen,.chiba [data-mode=talk] .talk,.chiba [data-mode=take] .take{opacity:1}
+.chiba .draw{stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset .8s ease}
+.chiba [data-mode=talk] .talk .draw,.chiba [data-mode=take] .take .draw{stroke-dashoffset:0}
+.chiba .seat{cursor:pointer}
+.chiba .seat circle{fill:var(--card);stroke:var(--ink);stroke-width:1.4;transition:fill .25s}
+.chiba .seat:hover circle{fill:var(--bg)}
+.chiba .seat.you circle{fill:var(--acc);stroke:var(--accInk)}
+.chiba .seat text{opacity:0;transition:opacity .25s;font-size:13px;font-weight:700;fill:var(--ink)}
+.chiba .seat.you text{opacity:1}
+.chiba .lbl{font-size:12px;fill:var(--sub);font-family:"Zen Kaku Gothic New",sans-serif}
+.chiba .words{overflow:hidden;border-block:1px solid var(--hair);padding-block:14px;white-space:nowrap}
+.chiba .words p{display:inline-block;margin:0;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:clamp(34px,8vw,72px);line-height:1.1;letter-spacing:-.02em;will-change:transform}
+.chiba .words em{font-style:normal;color:var(--sub)}
+.chiba .words i{font-style:normal;display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--acc);margin:0 .4em;vertical-align:.12em}
+.chiba .sh{display:grid;gap:14px;padding-bottom:22px;border-bottom:1px solid var(--ink)}
+@media(min-width:920px){
+  .chiba .sh{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:end}
+}
+.chiba .shT{display:flex;align-items:flex-end;gap:18px}
+.chiba .num{display:inline-flex;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:clamp(52px,12vw,92px);line-height:1;height:1em;overflow:hidden;letter-spacing:-.04em}
+.chiba .num .col{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.2,.7,.1,1)}
+.chiba .num .col span{height:1em}
+.chiba .sh h2{font-size:clamp(28px,6.4vw,44px)}
+.chiba .sh .intro{color:var(--sub);margin:0;max-width:34em}
+.chiba .route{display:flex;margin:0 0 30px;padding:4px;list-style:none;font-size:13px;background:var(--card);border-radius:99px;gap:4px}
+.chiba .route li{flex:1;text-align:center;padding:7px 4px;border-radius:99px;color:var(--sub)}
+.chiba .route li.on{background:var(--inv);color:var(--invInk);font-weight:700}
+.chiba .cb-steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+@media(min-width:760px){
+  .chiba .cb-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.chiba .cb-steps li{background:var(--card);border-radius:20px;padding:22px 22px 24px}
+.chiba .cb-steps .n{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:13px;color:var(--sub);display:block;margin-bottom:28px}
+.chiba .cb-steps h3{font-size:19px}
+.chiba .cb-steps p{margin:8px 0 0;font-size:15px;color:var(--sub)}
+.chiba .cb-faq{margin-top:40px;border-top:1px solid var(--hair)}
+.chiba .cb-faq details{border-bottom:1px solid var(--hair)}
+.chiba .cb-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;font-weight:700;cursor:pointer}
+.chiba .cb-faq summary::-webkit-details-marker{display:none}
+.chiba .cb-faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--ink);border-radius:50%;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:20px;transition:transform .25s,background .25s}
+.chiba .cb-faq details[open] summary::after{transform:rotate(45deg);background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.chiba .cb-faq p{margin:0 0 20px;font-size:15px;color:var(--sub);max-width:40em}
+.chiba .note{font-size:13px;color:var(--sub);margin-top:16px}
+.chiba .events{list-style:none;margin:20px 0 0;padding:0}
+.chiba .events a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--hair);text-decoration:none}
+.chiba .events a:hover .t{text-decoration:underline;text-underline-offset:5px}
+.chiba .events .d{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:30px;line-height:1;white-space:nowrap}
+.chiba .events .d small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:6px}
+.chiba .events .t{font-weight:700}
+.chiba .events .m{display:block;font-size:13px;color:var(--sub);font-weight:500;margin-top:3px;line-height:1.6}
+.chiba .events .m b{color:var(--ink);font-weight:700;margin-right:6px}
+.chiba .events .t{display:block;line-height:1.5;margin-bottom:4px}
+.chiba .events .host{font-size:12px}
+.chiba .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--acc);color:var(--accInk);margin-right:8px;vertical-align:2px}
+.chiba .voice{display:grid;gap:12px;margin-top:28px}
+@media(min-width:760px){
+  .chiba .voice{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+}
+.chiba .voice svg{width:100%;height:auto;background:var(--card);border-radius:20px}
+.chiba .voices{list-style:none;margin:28px 0 0;padding:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.chiba .vc{flex:0 0 min(78%,320px);scroll-snap-align:start;background:var(--card);border-radius:20px;padding:14px 14px 20px}
+@media(min-width:900px){
+  .chiba .voices{overflow:visible}
+  .chiba .vc{flex:1 1 0}
+}
+.chiba .ph{position:relative;aspect-ratio:4/3;border:1px dashed var(--sub);border-radius:14px;display:grid;place-items:center}
+.chiba .ph svg{width:38%;height:auto}
+.chiba .ph .tag{position:absolute;left:10px;top:10px}
+.chiba .play{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 14px;border-radius:99px;background:var(--inv);color:var(--invInk);font-size:14px}
+.chiba .play small{font-family:"Inter Tight",sans-serif;font-size:12px}
+.chiba .vc .q{font-family:"Inter Tight",sans-serif;font-style:italic;font-weight:300;font-size:13px;color:var(--sub);margin:16px 0 4px}
+.chiba .vc blockquote{margin:0;font-weight:700;font-size:17px;line-height:1.6}
+.chiba .vc .who{margin:12px 0 0;font-size:13px;color:var(--sub)}
+.chiba .last{background:var(--inv);color:var(--invInk);border-radius:28px 28px 0 0}
+.chiba .last .en{color:color-mix(in srgb,var(--invInk) 60%,transparent)}
+.chiba .last .route{background:color-mix(in srgb,var(--invInk) 10%,transparent)}
+.chiba .last .route li{color:color-mix(in srgb,var(--invInk) 60%,transparent)}
+.chiba .last .route li.on{background:var(--acc);color:var(--accInk)}
+.chiba .last h2{font-size:clamp(32px,8vw,60px);margin-top:10px}
+.chiba .last p{color:color-mix(in srgb,var(--invInk) 75%,transparent);max-width:30em}
+.chiba .last .btn{border-color:var(--invInk)}
+.chiba .last .btn.main{background:var(--invInk);color:var(--inv)}
+.chiba .last .btn.line{color:var(--invInk)}
+.chiba .last .btn.line:hover{background:color-mix(in srgb,var(--invInk) 10%,transparent)}
+.chiba .last .btn.line .go{border-color:var(--invInk);color:var(--invInk)}
+.chiba .foot{background:var(--inv);color:color-mix(in srgb,var(--invInk) 60%,transparent);font-size:13px;padding-top:0}
+.chiba .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(120%);transition:transform .35s}
+.chiba .bar.show{transform:none}
+.chiba .bar .btn{min-height:52px;flex:1;box-shadow:0 8px 24px #0003}
+.chiba .bar .btn.line{flex:0 0 auto;background:var(--card);padding:0 20px}
+@media(min-width:920px){
+  .chiba .bar{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .chiba,.chiba *{transition:none!important;scroll-behavior:auto!important}
+  .chiba .draw{stroke-dashoffset:0!important}
+}
+
+.chiba .foot{border-top:0}
+.chiba .num .col span{display:block}
+.chiba .words p{transform:translateX(0)}
+.chiba .seat .hit,.chiba .seat.you .hit,.chiba .seat:hover .hit{fill:transparent;stroke:none}
+.chiba .foot a{color:inherit}
+
+.chiba .ph.photo{border:0;overflow:hidden}
+.chiba .ph.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chiba .loop{position:relative;aspect-ratio:16/6;border-radius:22px;overflow:hidden;background:var(--card);margin-bottom:22px}
+.chiba .loop video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chiba .loop.empty{border:1px dashed var(--sub);background:repeating-linear-gradient(135deg,transparent 0 14px,var(--hair) 14px 15px)}
+.chiba .loop .tag{position:absolute;left:12px;bottom:12px}
+.chiba .loopBtn{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:#0009;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.chiba .loopBtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (min-width:900px){.chiba .loop{aspect-ratio:21/7}}
+.chiba .draftBar{margin:0;padding:6px 16px;font-size:12px;font-weight:700;text-align:center;background:var(--acc);color:var(--accInk)}
+.chiba .loop .tag{z-index:1}
+/* ---- multi-page site ---- */
+.chiba .head{position:relative;z-index:6}
+.chiba .pnav{display:none}
+.chiba .pnav a[aria-current=page]{background:var(--inv);color:var(--invInk);border-color:var(--inv)}
+@media(min-width:960px){.chiba .pnav{display:flex}.chiba .menuBtn{display:none}}
+.chiba .menuBtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border-radius:99px;border:1px solid var(--hair);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.chiba .burger{position:relative;width:18px;height:12px}
+.chiba .burger i{position:absolute;left:0;right:0;height:1.6px;background:currentColor;border-radius:2px;transition:transform .3s,top .3s}
+.chiba .burger i:first-child{top:2px}.chiba .burger i:last-child{top:9px}
+.chiba .burger.x i:first-child{top:5.5px;transform:rotate(45deg)}.chiba .burger.x i:last-child{top:5.5px;transform:rotate(-45deg)}
+.chiba .menu{position:absolute;left:max(5vw,12px);right:max(5vw,12px);top:calc(100% + 4px);background:var(--card);border-radius:24px;padding:8px 18px;box-shadow:0 24px 60px #0003}
+.chiba .menu ul{list-style:none;margin:0;padding:0}
+.chiba .menu li+li{border-top:1px solid var(--hair)}
+.chiba .menu a{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:baseline;gap:8px;min-height:56px;padding:14px 4px;text-decoration:none;font-weight:700;font-size:18px}
+.chiba .menu a .no,.chiba .menu a .en{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:13px;color:var(--sub)}
+.chiba .menu a[aria-current=page] .t{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:6px}
+@media(min-width:960px){.chiba .menu{display:none}}
+.chiba .sh h1{font-size:clamp(30px,7vw,48px);margin:0}
+.chiba h1.big{font-size:clamp(38px,10vw,68px);line-height:1.14;margin-top:10px}
+.chiba .last h1.big{font-size:clamp(32px,8vw,60px)}
+.chiba .route li{padding:0}
+.chiba .route a{display:block;padding:7px 4px;border-radius:99px;text-decoration:none;color:inherit}
+.chiba .idxH{font-size:clamp(26px,6vw,40px);margin:8px 0 0}
+.chiba .idx{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--ink)}
+.chiba .idx a{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:18px 0;border-bottom:1px solid var(--hair);text-decoration:none}
+.chiba .idx .no{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:13px;color:var(--sub)}
+.chiba .idx .t{font-weight:700;font-size:clamp(20px,5vw,28px)}
+.chiba .idx .en{grid-column:2;grid-row:2;font-size:12px}
+.chiba .idx .go{grid-column:3;grid-row:1/3}
+.chiba .idx a:hover .t{text-decoration:underline;text-underline-offset:6px}
+.chiba .split{display:grid;gap:20px;margin-top:36px}
+@media(min-width:920px){.chiba .split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}}
+.chiba .h2s{font-size:clamp(22px,5vw,30px)}
+.chiba .h2s.gap{margin-top:56px}
+.chiba .sub{color:var(--sub);margin:10px 0 0}
+.chiba .more{margin:20px 0 0;font-weight:700}
+.chiba .more a{text-underline-offset:5px;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.chiba .next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;margin-top:56px;padding:24px 22px;border-radius:24px;background:var(--inv);color:var(--invInk);text-decoration:none}
+.chiba .next .en{grid-column:1;color:color-mix(in srgb,var(--invInk) 60%,transparent)}
+.chiba .next .t{grid-column:1;font-weight:700;font-size:clamp(22px,5.4vw,32px);line-height:1.3}
+.chiba .next .x{grid-column:1;font-size:14px;color:color-mix(in srgb,var(--invInk) 75%,transparent)}
+.chiba .next .go{grid-column:2;grid-row:1/4}
+.chiba .foot{padding:40px max(5vw,16px) calc(110px + env(safe-area-inset-bottom,0px))}
+@media(min-width:920px){.chiba .foot{padding-bottom:48px}}
+.chiba .fnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid color-mix(in srgb,var(--invInk) 20%,transparent)}
+.chiba .fnav a{text-decoration:none;color:var(--invInk);font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.chiba .fnav .no{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:12px;opacity:.6}
+.chiba .foot p{margin:0;max-width:46em;line-height:1.8}
+.chiba .foot .u{margin-left:8px;text-decoration:underline}
+
+/* ===== みんなの投稿 ===== */
+.chiba .wrap.narrow{max-width:760px}
+.chiba .cta.tight{margin:0 0 8px}
+.chiba .cta.tight .btn{flex:0 0 auto}
+.chiba .filters{display:grid;gap:10px;margin-top:24px}
+.chiba .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;align-items:center}
+.chiba .chips::-webkit-scrollbar{display:none}
+.chiba .chips .en{flex:none;width:2.6em}
+.chiba .chips button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--hair);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chiba .chips button:hover{border-color:var(--ink)}
+.chiba .chips button[aria-pressed="true"]{background:var(--inv);color:var(--invInk);border-color:var(--inv)}
+.chiba .count{display:flex;align-items:center;gap:12px;margin:18px 0 0;font-size:14px;color:var(--sub)}
+.chiba .count b{font-family:"Inter Tight",sans-serif;font-size:22px;color:var(--ink);margin-right:2px}
+.chiba .clear{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.chiba .pMeta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:13px;color:var(--sub)}
+.chiba .pMeta .kind{color:var(--ink);font-weight:700}
+.chiba .pMeta time{font-family:"Inter Tight",sans-serif}
+.chiba .pBody{margin:0;font-size:15px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chiba .pBy{margin:auto 0 0;padding-top:6px;font-size:13px;color:var(--sub)}
+.chiba .empty{margin-top:20px;padding:28px;border:1px dashed var(--hair);border-radius:18px;text-align:center;color:var(--sub)}
+.chiba .crumb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;font-size:13px;color:var(--sub)}
+.chiba .crumb a{color:var(--ink);text-underline-offset:3px}
+.chiba .post .pH{font-size:clamp(26px,6vw,38px);margin:10px 0 22px}
+.chiba .pFull{font-size:17px;line-height:2;margin:22px 0 8px}
+.chiba .post .pBy{margin:0 0 24px}
+.chiba .post .btn{width:100%;max-width:420px}
+.chiba .num.plain{font-weight:300}
+.chiba .draftNote{margin:0 0 20px;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--acc) 30%,var(--card));font-size:14px}
+/* 投稿フォーム */
+.chiba .share{display:grid;gap:22px}
+.chiba .share fieldset{border:0;margin:0;padding:0}
+.chiba .share legend,.chiba .share .lb{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:8px}
+.chiba .share .lb small{font-family:"Inter Tight",sans-serif;font-weight:500;color:var(--sub)}
+.chiba .seg{display:flex;flex-wrap:wrap;gap:8px}
+.chiba .seg label{position:relative}
+.chiba .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chiba .seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--hair);background:var(--card);font-size:14px}
+.chiba .seg input:checked+span{background:var(--inv);color:var(--invInk);border-color:var(--inv)}
+.chiba .seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:3px}
+.chiba .fld{display:flex;flex-direction:column}
+.chiba .fld input:not([type=file]),.chiba .fld select,.chiba .fld textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:12px 14px;min-height:48px}
+.chiba .fld textarea{resize:vertical;line-height:1.8}
+.chiba .fld input:focus,.chiba .fld select:focus,.chiba .fld textarea:focus{border-color:var(--ink);outline:none}
+.chiba .fld input[type=file]{font:inherit;font-size:14px;min-height:44px}
+.chiba .hint{margin-top:6px;font-size:13px;color:var(--sub)}
+.chiba .check{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.7;cursor:pointer}
+.chiba .check input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--inv)}
+.chiba .check.must{padding:14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 26%,var(--card))}
+.chiba .warn{margin:0;padding:12px 14px;border-radius:12px;border:1px solid #c0392b;color:light-dark(#9b2c20,#ff9b8f);font-size:14px}
+.chiba .share .btn,.chiba .sent .btn{justify-self:start;cursor:pointer;font:inherit;font-weight:700}
+.chiba .sent{display:grid;gap:16px}
+@media (prefers-reduced-motion:reduce){
+}
+
+/* ===== ギャラリー（写真・動画が主役） ===== */
+.chiba .gallery{list-style:none;margin:18px 0 0;padding:0;columns:2;column-gap:10px}
+@media(min-width:700px){.chiba .gallery{columns:3;column-gap:14px}}
+@media(min-width:1040px){.chiba .gallery{columns:4}}
+.chiba .tile{break-inside:avoid;margin:0 0 14px}
+.chiba .tile>a{display:block;text-decoration:none;color:inherit;border-radius:18px}
+.chiba .tMedia{position:relative;display:block;border-radius:18px;overflow:hidden;background:var(--card)}
+.chiba .tMedia img,.chiba .tMedia video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.chiba .tile>a:hover .tMedia img,.chiba .tile>a:hover .tMedia video{transform:scale(1.04)}
+.chiba .tBadges{position:absolute;left:8px;top:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.chiba .tBadges .tag{margin:0}
+.chiba .badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:#141414cc;color:#f8f7f3;backdrop-filter:blur(6px)}
+.chiba .tCap{display:block;padding:8px 4px 0}
+.chiba .tMeta{display:block;font-size:12px;color:var(--sub)}
+.chiba .tTitle{display:block;font-weight:700;font-size:15px;line-height:1.5}
+.chiba .viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:max(10px,env(safe-area-inset-top,0px)) 0 max(14px,env(safe-area-inset-bottom,0px));border:0;background:#0e0e0d;color:#f3f2ee;overscroll-behavior:contain}
+.chiba .viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px}
+.chiba .viewer::backdrop{background:#0e0e0dee}
+.chiba .vTop{display:flex;justify-content:space-between;align-items:center;padding:0 12px}
+.chiba .vCount{margin:0;font-family:"Inter Tight",sans-serif;font-size:14px;color:#b9b8b2}
+.chiba .vClose,.chiba .vNav button{width:52px;height:52px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:#f3f2ee;font:300 22px/1 "Inter Tight",sans-serif;cursor:pointer}
+.chiba .vClose:hover,.chiba .vNav button:hover{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.chiba .vStage{display:grid;place-items:center;min-height:0;padding:0 8px;touch-action:pan-y;user-select:none}
+.chiba .vStage img,.chiba .vStage video{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;animation:vIn .35s ease}
+@keyframes vIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.chiba .vNav{display:flex;justify-content:center;gap:16px}
+.chiba .vCap{padding:0 16px;max-width:760px;width:100%;margin-inline:auto}
+.chiba .vCap .pMeta{color:#b9b8b2}
+.chiba .vCap .pMeta .kind{color:#f3f2ee}
+.chiba .vTitle{margin:4px 0 8px;font-weight:700;font-size:17px;line-height:1.5}
+.chiba .vSub{font-weight:500;color:#b9b8b2;margin-left:4px;font-size:14px}
+.chiba .vMore{display:inline-flex;align-items:center;gap:12px;min-height:48px;color:#f3f2ee;text-decoration:none;font-weight:700}
+@media(min-width:900px){
+  .chiba .vStage{padding:0 88px}
+  .chiba .vNav{position:fixed;inset:50% 16px auto;justify-content:space-between;pointer-events:none;transform:translateY(-50%)}
+  .chiba .vNav button{pointer-events:auto}
+}
+.chiba .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 4px;padding-bottom:6px}
+.chiba .strip figure{flex:0 0 100%;margin:0;scroll-snap-align:start;border-radius:20px;overflow:hidden;background:var(--card);max-height:78vh}
+.chiba .strip figure:not(:only-child){flex-basis:86%}
+.chiba .strip img,.chiba .strip video{display:block;width:100%;height:100%;object-fit:cover}
+.chiba .post .pH{margin-bottom:18px}
+.chiba .pv{display:grid;gap:8px;max-width:520px}
+.chiba .pvTitle{margin:0;font-weight:700;font-size:20px}
+.chiba .drop input[type=file]{padding:18px;border:1.5px dashed var(--ink);border-radius:16px;background:var(--card)}
+.chiba .thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chiba .th{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;background:var(--card)}
+.chiba .th img,.chiba .th video{width:100%;height:100%;object-fit:cover}
+.chiba .thN{position:absolute;left:4px;bottom:4px;font-size:10px;font-weight:700;padding:0 6px;border-radius:99px;background:#141414cc;color:#f8f7f3}
+@media (prefers-reduced-motion:reduce){
+  .chiba .tMedia img,.chiba .tMedia video,.chiba .chips button{transition:none}
+  .chiba .tile>a:hover .tMedia img,.chiba .tile>a:hover .tMedia video{transform:none}
+  .chiba .vStage img,.chiba .vStage video{animation:none}
+}
+.chiba .share .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.chiba .share .btn[disabled]{opacity:.5;cursor:not-allowed}
