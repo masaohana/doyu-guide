@@ -12,7 +12,7 @@ export default function FaqPage() {
   return (
     <section className="band">
       <div className="wrap">
-        <PageHead n="04" en="FAQ" title="よくある質問" intro="初めての方からよくいただく質問です。最新の条件は公式ページで確かめてください。" />
+        <PageHead n="05" en="FAQ" title="よくある質問" intro="初めての方からよくいただく質問です。最新の条件は公式ページで確かめてください。" />
         <div className="cb-faq">
           {FAQ.map((f) => (
             <details key={f.q}>

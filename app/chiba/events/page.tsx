@@ -14,7 +14,7 @@ export default function EventsPage() {
     <section className="band">
       <div className="wrap">
         <Route />
-        <PageHead n="03" en="Events" title="見学できる行事" intro="入会を考えている方も参加できる、千葉の行事です。気になる日があれば、公式の行事案内から申し込めます。" />
+        <PageHead n="04" en="Events" title="見学できる行事" intro="入会を考えている方も参加できる、千葉の行事です。気になる日があれば、公式の行事案内から申し込めます。" />
         <EventList events={EVENTS} />
         <p className="note">
           内容は各行事の案内（2026年12月1日時点）から。会員以外も参加できると案内に書いてある行事だけを載せています。変わることがあるので、申込みの前に公式の行事案内で確かめてください。

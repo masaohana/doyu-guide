@@ -99,6 +99,35 @@ test("keeps official external links safe and explicit", async () => {
   assert.match(html, /非公式な入門ページ/);
 });
 
+test("connects first-time Chiba visitors to stories, events, and membership", async () => {
+  const home = await (await render()).text();
+  assert.match(home, /href="\/chiba\/?">千葉で参加する/);
+
+  // 千葉版は複数ページ：人と取り組み（/chiba/people/）と公式窓口（/chiba/official/）に分けて載せる
+  const top = await (await render("/chiba")).text();
+  assert.match(top, /href="\/chiba\/people\/"/);
+  assert.match(top, /chiba-activity-grid/);
+  const pages = await Promise.all(["/chiba/people", "/chiba/official"].map(async (p) => {
+    const r = await render(p);
+    assert.equal(r.status, 200, p);
+    return r.text();
+  }));
+  const html = pages.join("\n");
+  assert.ok(pages[0].includes('id="people"'));
+  for (const url of [
+    "https://www.doyu.jp/topics/topics-44799",
+    "https://www.doyu.jp/topics/20220509-131134",
+    "https://chiba.doyu.jp/reikai",
+    "https://chiba.e-doyu.jp/s.event/",
+    "https://chiba.doyu.jp/nyukai",
+    "https://chiba.doyu.jp/guestionform",
+    "https://chiba.doyu.jp/category/visits",
+  ]) {
+    assert.ok(html.includes(`href="${url}"`), url);
+  }
+  assert.match(html, /非公式ガイド/);
+});
+
 test("renders the detailed guide with progressive learning sections", async () => {
   const response = await render("/guide");
   assert.equal(response.status, 200);

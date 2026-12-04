@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FACTS, PAGES } from "./data";
 import { Arrow, HeroLoop, WordsBand } from "./parts";
+import { ActivityPhotos } from "./activity-photos";
 import { LatestGallery } from "./posts";
 
 export const metadata: Metadata = {
@@ -51,6 +52,18 @@ export default function ChibaTop() {
       </section>
 
       <WordsBand />
+
+      <section className="band" id="activity">
+        <div className="wrap">
+          <ActivityPhotos />
+          <div className="cta">
+            <Link className="btn line" href="/chiba/people/">
+              人と取り組みを読む
+              <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section className="band" aria-labelledby="latestH">
         <div className="wrap">

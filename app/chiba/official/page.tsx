@@ -13,7 +13,7 @@ export default function OfficialPage() {
     <section className="band last">
       <div className="wrap">
         <Route />
-        <p className="en">05 — Official（公式窓口）</p>
+        <p className="en">06 — Official（公式窓口）</p>
         <h1 className="big">
           最後は、
           <br />
@@ -28,7 +28,7 @@ export default function OfficialPage() {
             </a>
           ))}
         </div>
-        <p className="note">行事への申込みは「千葉の行事案内」から。入会やお問い合わせは、千葉県中小企業家同友会の公式サイトをご覧ください。</p>
+        <p className="note">行事への申込みは「千葉の行事案内」から。入会資格・費用・手続きは公式の入会案内で、どの支部から始めるか迷ったら事務局に相談できます。</p>
       </div>
     </section>
   );

@@ -16,9 +16,10 @@ export const PAGES = [
   { href: "/chiba/", no: "00", en: "Top", title: "トップ" },
   { href: "/chiba/first/", no: "01", en: "First visit", title: "初めての方へ" },
   { href: "/chiba/posts/", no: "02", en: "Posts", title: "みんなの投稿" },
-  { href: "/chiba/events/", no: "03", en: "Events", title: "見学できる行事" },
-  { href: "/chiba/faq/", no: "04", en: "FAQ", title: "よくある質問" },
-  { href: "/chiba/official/", no: "05", en: "Official", title: "公式窓口" },
+  { href: "/chiba/people/", no: "03", en: "People", title: "人と取り組み" },
+  { href: "/chiba/events/", no: "04", en: "Events", title: "見学できる行事" },
+  { href: "/chiba/faq/", no: "05", en: "FAQ", title: "よくある質問" },
+  { href: "/chiba/official/", no: "06", en: "Official", title: "公式窓口" },
 ] as const;
 
 // 依頼の導線：初めての方へ → 見学できる行事 → 公式の詳細・登録
@@ -360,6 +361,8 @@ export const HERO_LOOP = {
 // 公式窓口。千葉県中小企業家同友会の公式サイトに載っているリンク（2026-12-01確認）。
 export const OFFICIAL = [
   { href: CHIBA_EVENTS, label: "千葉の行事案内・申込み", main: true },
+  { href: "https://chiba.doyu.jp/nyukai", label: "入会案内（公式）", main: false },
+  { href: "https://chiba.doyu.jp/guestionform", label: "参加や支部選びの相談（事務局）", main: false },
   { href: CHIBA_HOME, label: "千葉県中小企業家同友会（公式）", main: false },
   { href: "https://www.doyu.jp/org/links", label: "各地の同友会", main: false },
 ];
